@@ -46,7 +46,14 @@
   header.site nav{margin-left:auto; display:flex; gap:20px; font-size:14px; font-weight:600; color:var(--muted)}
   header.site nav a{color:var(--muted)}
   header.site nav a:hover{color:var(--accent); text-decoration:none}
-  @media (max-width:720px){ header.site nav{display:none} }
+  header.site nav a.iconbtn{width:34px;height:34px;border-radius:9px;border:1px solid var(--border);
+    background:var(--card);display:flex;align-items:center;justify-content:center;color:var(--muted)}
+  header.site nav a.iconbtn:hover{color:var(--accent);border-color:#CBD5E1}
+  header.site nav a.langbtn{padding:7px 13px;border-radius:9px;background:var(--accent);color:#fff;
+    font-size:13px;font-weight:700}
+  header.site nav a.langbtn:hover{opacity:.92;text-decoration:none}
+  @media (max-width:900px){ header.site nav a.txt{display:none} }
+  @media (max-width:560px){ header.site nav a.iconbtn{display:none} }
 
   .hero{padding:56px 0 34px}
   .hero .grid{display:grid; grid-template-columns:1.15fr .85fr; gap:44px; align-items:center}
@@ -122,11 +129,18 @@
     <img src="app-icon.png?v=2" alt="MK System Monitor icon">
     <div class="name">MK System Monitor</div>
     <nav>
-      <a href="#screenshots">Screenshots</a>
-      <a href="#features">Features</a>
-      <a href="#permissions">Permissions</a>
-      <a href="#faq">FAQ</a>
-      <a href="download.html">Install guide</a>
+      <a class="txt" href="#download">Download</a>
+      <a class="txt" href="#features">Features</a>
+      <a class="txt" href="#faq">FAQ</a>
+      <a class="txt" href="#policy">Policy</a>
+      <a class="txt" href="about.html">About</a>
+      <a class="iconbtn" href="https://github.com/Mk4u-Me/mk-system-monitor" title="GitHub" aria-label="GitHub">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.15-1.11-1.46-1.11-1.46-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>
+      </a>
+      <a class="iconbtn" href="mailto:Mk4ume@proton.me" title="Email" aria-label="Email">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.6 6.6 8.4 6.2 8.4-6.2"/></svg>
+      </a>
+      <a class="langbtn" href="about-bn.html" title="বাংলা">বাংলা</a>
     </nav>
   </div>
 </header>
@@ -264,7 +278,32 @@
     </div>
   </section>
 
-  <section class="alt" id="faq">
+  <section class="alt" id="policy">
+    <div class="wrap">
+      <h2>Policy</h2>
+      <p class="sub">The short version of how this project is published and what it does with your data.</p>
+      <div class="features">
+        <div class="feature">
+          <h3>💚 Free and ad-free</h3>
+          <p>No paid tier, no serial key, no subscription, no ads or trackers. Every feature is available in the public APK.</p>
+        </div>
+        <div class="feature">
+          <h3>📦 Source code</h3>
+          <p>This repository publishes only the signed build, screenshots and documentation. The application source stays private.</p>
+        </div>
+        <div class="feature">
+          <h3>🔒 Your data</h3>
+          <p>The app has no <code>INTERNET</code> permission, so readings cannot leave the phone. Settings and block lists stay on the device.</p>
+        </div>
+        <div class="feature">
+          <h3>⚠️ Disclaimer</h3>
+          <p>The app is provided “as is”, without warranty. Always download it from this site or the GitHub releases page.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
     <div class="wrap">
       <h2>Frequently asked</h2>
       <p class="sub">Short answers; the install guide covers the details.</p>
@@ -277,7 +316,7 @@
     </div>
   </section>
 
-  <section>
+  <section id="download">
     <div class="wrap">
       <div class="download-card">
         <div>

@@ -24,7 +24,17 @@
   header.site .inner{display:flex; align-items:center; gap:12px; height:64px}
   header.site img{width:32px;height:32px;border-radius:9px}
   header.site .name{font-weight:800; font-size:15.5px}
-  header.site .back{margin-left:auto; font-size:14px; font-weight:600}
+  header.site nav{margin-left:auto; display:flex; align-items:center; gap:18px; font-size:14px; font-weight:600}
+  header.site nav a{color:var(--muted)}
+  header.site nav a:hover{color:var(--accent); text-decoration:none}
+  header.site nav a.on{color:var(--accent)}
+  header.site nav a.iconbtn{width:34px;height:34px;border-radius:9px;border:1px solid var(--border);
+    background:var(--card);display:flex;align-items:center;justify-content:center;color:var(--muted)}
+  header.site nav a.iconbtn:hover{color:var(--accent);border-color:#CBD5E1}
+  header.site nav a.langbtn{padding:7px 13px;border-radius:9px;background:var(--accent);color:#fff;font-size:13px;font-weight:700}
+  header.site nav a.langbtn:hover{opacity:.92;text-decoration:none}
+  @media (max-width:900px){ header.site nav a.txt{display:none} }
+  @media (max-width:560px){ header.site nav a.iconbtn{display:none} }
   h1{font-size:clamp(26px,4.6vw,36px); letter-spacing:-.8px; line-height:1.15; margin:38px 0 10px}
   .lead{color:var(--muted); font-size:16.5px; margin-bottom:26px}
   h2{font-size:20px; margin:34px 0 12px; letter-spacing:-.3px}
@@ -58,7 +68,20 @@
   <div class="wrap inner">
     <img src="app-icon.png?v=2" alt="MK System Monitor icon">
     <div class="name">MK System Monitor</div>
-    <a class="back" href="index.html">← Back to home</a>
+    <nav>
+      <a class="txt on" href="download.html">Download</a>
+      <a class="txt" href="index.html#features">Features</a>
+      <a class="txt" href="index.html#faq">FAQ</a>
+      <a class="txt" href="index.html#policy">Policy</a>
+      <a class="txt" href="about.html">About</a>
+      <a class="iconbtn" href="https://github.com/Mk4u-Me/mk-system-monitor" title="GitHub" aria-label="GitHub">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.15-1.11-1.46-1.11-1.46-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>
+      </a>
+      <a class="iconbtn" href="mailto:Mk4ume@proton.me" title="Email" aria-label="Email">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.6 6.6 8.4 6.2 8.4-6.2"/></svg>
+      </a>
+      <a class="langbtn" href="about-bn.html" title="বাংলা">বাংলা</a>
+    </nav>
   </div>
 </header>
 

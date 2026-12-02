@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>আমাদের সম্পর্কে — MK System Monitor | কে. মুস্তাকিম (Mk4u-Me)</title>
+<meta name="description" content="MK System Monitor ও এর ডেভেলপার কে. মুস্তাকিম (Mk4u-Me) সম্পর্কে: অ্যাপটি কেন বানানো, কী কী আছে, ডেটা কীভাবে সামলানো হয় এবং যোগাযোগের উপায়।">
+<meta name="theme-color" content="#F1F5F9">
+<link rel="icon" href="app-icon.png?v=2">
+<style>
+  :root{
+    --bg:#F1F5F9; --card:#FFFFFF; --card2:#EEF2F6; --border:#E2E8F0;
+    --text:#0F172A; --muted:#475569; --dim:#526277; --accent:#0E7490; --ok:#15803D;
+    --maxw:1000px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg); color:var(--text); line-height:1.85;
+    font-family:'Nirmala UI','Noto Sans Bengali','Hind Siliguri',-apple-system,'Segoe UI',Roboto,system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased}
+  a{color:var(--accent); text-decoration:none}
+  a:hover{text-decoration:underline}
+  img{max-width:100%; display:block}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 20px}
+  header.site{position:sticky; top:0; z-index:20; background:rgba(255,255,255,.94);
+    backdrop-filter:saturate(160%) blur(8px); border-bottom:1px solid var(--border)}
+  header.site .inner{display:flex; align-items:center; gap:14px; height:64px}
+  header.site img.logo{width:34px; height:34px; border-radius:9px}
+  header.site .name{font-weight:800; font-size:15.5px; letter-spacing:-.2px}
+  header.site nav{margin-left:auto; display:flex; align-items:center; gap:18px; font-size:14px; font-weight:600; color:var(--muted)}
+  header.site nav a{color:var(--muted)}
+  header.site nav a:hover{color:var(--accent); text-decoration:none}
+  header.site nav a.on{color:var(--accent)}
+  .iconbtn{width:34px;height:34px;border-radius:9px;border:1px solid var(--border);background:var(--card);
+    display:flex;align-items:center;justify-content:center;color:var(--muted)}
+  .iconbtn:hover{color:var(--accent);border-color:#CBD5E1}
+  .langbtn{padding:7px 13px;border-radius:9px;background:var(--accent);color:#fff !important;font-size:13px;font-weight:700}
+  .langbtn:hover{opacity:.92; text-decoration:none}
+  @media (max-width:900px){ header.site nav a.txt{display:none} }
+  .hero{padding:52px 0 8px; text-align:center}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:var(--accent);
+    background:rgba(14,116,144,.10);padding:6px 12px;border-radius:999px;letter-spacing:.03em}
+  h1{font-size:clamp(28px,4.6vw,40px); letter-spacing:-.5px; line-height:1.25; margin:16px 0 10px}
+  .lead{color:var(--muted); font-size:17px; max-width:62ch; margin:0 auto}
+  .en{color:var(--dim); font-size:14.5px; margin-top:6px}
+  section{padding:30px 0}
+  .card{background:var(--card); border:1px solid var(--border); border-radius:18px; padding:26px;
+    box-shadow:0 2px 12px rgba(15,23,42,.05); margin-bottom:16px}
+  .dev{display:flex; gap:20px; align-items:center}
+  @media (max-width:640px){ .dev{flex-direction:column; text-align:center} }
+  .dev img.avatar{width:88px;height:88px;border-radius:22px;border:1px solid var(--border)}
+  .dev h2{font-size:21px; margin-bottom:4px}
+  .dev p{color:var(--muted); font-size:15px}
+  h3{font-size:17.5px; margin-bottom:8px; display:flex; align-items:center; gap:8px}
+  p.body{color:var(--muted); font-size:15.5px}
+  ul.clean{list-style:none; margin:10px 0 0}
+  ul.clean li{position:relative; padding-left:22px; color:var(--muted); font-size:15px; margin-bottom:8px}
+  ul.clean li::before{content:""; position:absolute; left:4px; top:12px; width:7px; height:7px; border-radius:50%; background:var(--accent)}
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:16px}
+  @media (max-width:760px){ .grid2{grid-template-columns:1fr} }
+  .contact{display:flex; flex-wrap:wrap; gap:12px; margin-top:16px}
+  .btn{display:inline-flex; align-items:center; gap:9px; padding:12px 18px; border-radius:12px;
+    font-weight:700; font-size:14.5px; border:1px solid var(--border); background:var(--card); color:var(--text)}
+  .btn:hover{text-decoration:none; box-shadow:0 6px 18px rgba(15,23,42,.10); transform:translateY(-1px)}
+  .btn-primary{background:linear-gradient(135deg,#0E7490,#155E75); color:#fff; border-color:transparent}
+  .thanks{text-align:center}
+  .thanks h2{font-size:22px; margin-bottom:8px}
+  footer.site{padding:30px 0 46px; border-top:1px solid var(--border); color:var(--dim); font-size:13.5px; margin-top:20px}
+  footer.site .row{display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between; align-items:center}
+  footer.site a{color:var(--muted)}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap inner">
+    <img class="logo" src="app-icon.png?v=2" alt="MK System Monitor">
+    <div class="name">MK System Monitor</div>
+    <nav>
+      <a class="txt" href="index.html#download">ডাউনলোড</a>
+      <a class="txt" href="index.html#features">ফিচার</a>
+      <a class="txt" href="index.html#faq">প্রশ্নোত্তর</a>
+      <a class="txt" href="index.html#policy">নীতি</a>
+      <a class="on" href="about-bn.html">আমাদের সম্পর্কে</a>
+      <a class="iconbtn" href="https://github.com/Mk4u-Me/mk-system-monitor" title="GitHub" aria-label="GitHub">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.15-1.11-1.46-1.11-1.46-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>
+      </a>
+      <a class="iconbtn" href="mailto:Mk4ume@proton.me" title="Email" aria-label="Email">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.6 6.6 8.4 6.2 8.4-6.2"/></svg>
+      </a>
+      <a class="langbtn" href="about.html" title="English">English</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <div class="eyebrow">আমাদের সম্পর্কে</div>
+    <h1>MK System Monitor সম্পর্কে</h1>
+    <p class="lead">MK System Monitor ও এর ডেভেলপার সম্পর্কে জানুন।</p>
+    <p class="en">K. Mustakim (Mk4u-Me) — Developer of MK System Monitor</p>
+  </div>
+
+  <section>
+    <div class="card dev">
+      <img class="avatar" src="app-icon.png?v=2" alt="MK System Monitor আইকন">
+      <div>
+        <h2>হ্যালো! আমি কে. মুস্তাকিম (Mk4u-Me)</h2>
+        <p>আমি ছোট, সৎ কাজের Android টুল বানাই। MK System Monitor আমার বিনামূল্যের সিস্টেম মনিটর — ফোন আসলে কী করছে তা দেখায়, আর ওই তথ্য কোথাও পাঠায় না।</p>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <h3>🚀 কেন বানালাম</h3>
+        <p class="body">বেশিরভাগ মনিটর অ্যাপে দরকারি তথ্য বিজ্ঞাপন বা পেইড দেওয়ালের পেছনে থাকে, আবার কিছু অ্যাপ ফোনে না থাকা সংখ্যাও বানিয়ে দেখায়। আমি চেয়েছি একটাই পরিচ্ছন্ন স্ক্রিন — আসল CPU, GPU, RAM, ব্যাটারি, তাপমাত্রা, স্টোরেজ ও নেটওয়ার্ক একসাথে, বাংলা বা English-এ — সাথে রুট ছাড়াই যেকোনো অ্যাপের ইন্টারনেট বন্ধ করার সুযোগ।</p>
+      </div>
+      <div class="card">
+        <h3>🎯 লক্ষ্য</h3>
+        <p class="body">Android মনিটরিং সহজ আর প্রাইভেট রাখা। কোনো অ্যাকাউন্ট নেই, অ্যানালিটিক্স নেই, <code>INTERNET</code> অনুমতিও নেই — অ্যাপ শুধু আপনার ডিভাইসেই সেন্সর পড়ে, সব তথ্য ফোনেই থাকে। কোনো মান পাওয়া না গেলে অ্যাপ অনুমান করে না, সেটাই জানায়।</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>📦 ভেতরে কী আছে</h3>
+      <ul class="clean">
+        <li><strong>হোম</strong> — ডিভাইস স্ট্যাটাস, CPU/RAM/ব্যাটারি/তাপমাত্রার সারসংক্ষেপ, লাইভ গ্রাফ, হার্ডওয়্যার টাইল।</li>
+        <li><strong>মনিটর</strong> — CPU (মোট ও প্রতিটি কোর), GPU ও ডিসপ্লে FPS, RAM ও ZRAM, ব্যাটারির বিস্তারিত, থার্মাল জোন।</li>
+        <li><strong>অ্যাপস</strong> — সব প্যাকেজ, সার্চ, ফিল্টার, সাইজ, অ্যাপ ইনফো, আনইনস্টল এবং সিস্টেম অ্যাপের জন্য ADB হেল্পার।</li>
+        <li><strong>টুলস</strong> — স্টোরেজ রিং ও বিভাজন, লাইভ নেট স্পিড, আজকের অ্যাপভিত্তিক ডেটা ব্যবহার ও ইন্টারনেট ব্লকার।</li>
+        <li><strong>সেটিংস</strong> — বাংলা/English, লাইট/ডার্ক/সিস্টেম থিম, রিফ্রেশ ইন্টারভাল, গ্রাফ, অ্যালার্ট, অনুমতি, প্রাইভেসি।</li>
+      </ul>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <h3>🔒 প্রাইভেসি আগে</h3>
+        <p class="body">APK-তে <code>INTERNET</code> অনুমতি নেই, তাই কোনো রিডিং, ব্যবহারের লগ বা আইডেন্টিফায়ার ফোনের বাইরে যেতে পারে না। অ্যাপের ইন্টারনেট ব্লকার ডিভাইসের ভেতরেই লোকাল VPN টানেল — কোনো সার্ভারে কিছু যায় না।</p>
+      </div>
+      <div class="card">
+        <h3>💚 ফ্রি ও বিজ্ঞাপনহীন</h3>
+        <p class="body">কোনো পেইড ভার্সন, সিরিয়াল বা সাবস্ক্রিপশন নেই; বিজ্ঞাপন বা ট্র্যাকিং নেই। এই রিপোতে শুধু সাইন করা APK, স্ক্রিনশট ও ডকুমেন্টেশন প্রকাশ করা হয়; অ্যাপের সোর্স কোড প্রকাশ্য নয়। অ্যাপটি “যেমন আছে তেমন” ভিত্তিতে, কোনো ওয়ারেন্টি ছাড়া।</p>
+      </div>
+    </div>
+
+    <div class="card thanks">
+      <h2>🤝 ধন্যবাদ!</h2>
+      <p class="body">সাইটে আসার এবং MK System Monitor ব্যবহার করার জন্য ধন্যবাদ। আপনার রিপোর্ট ও পরামর্শই পরের ভার্সন আরও ভালো করে — দ্রুত যোগাযোগের সবচেয়ে সহজ উপায় Telegram বা ইমেইল।</p>
+      <p class="body" style="margin-top:10px"><strong>কে. মুস্তাকিম</strong> — ডেভেলপার: K. Mustakim (Mk4u-Me)</p>
+      <div class="contact" style="justify-content:center">
+        <a class="btn btn-primary" href="mailto:Mk4ume@proton.me">✉️ Mk4ume@proton.me</a>
+        <a class="btn" href="https://github.com/Mk4u-Me/mk-system-monitor">🐙 GitHub</a>
+        <a class="btn" href="https://t.me/mk4u71">যোগাযোগ করুন →</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap row">
+    <div><strong style="color:var(--text)">MK System Monitor</strong> · ডেভেলপার: খন্দকার মুস্তাকিম · © ২০২৬</div>
+    <div style="display:flex;gap:16px;flex-wrap:wrap">
+      <a href="index.html">হোম</a>
+      <a href="download.html">ইনস্টল গাইড</a>
+      <a href="https://github.com/Mk4u-Me/mk-system-monitor">GitHub</a>
+      <a href="https://t.me/mk4u71">Telegram</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
