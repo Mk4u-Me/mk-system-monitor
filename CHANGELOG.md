@@ -1,52 +1,49 @@
 # Changelog
 
-MK System Monitor-এর সব উল্লেখযোগ্য পরিবর্তন এখানে রাখা হয়।
-ভার্সন নম্বর অ্যাপের `versionName` অনুযায়ী।
+All notable changes to MK System Monitor are recorded here.
+Version numbers follow the app's `versionName`.
 
-## v1.1.0 — প্রথম পাবলিক রিলিজ
+## v1.1.0 — first public release
 
-**আকার:** `Mk_System_Monitor.apk` · ৩৫৬ KB · `versionCode 2` · minSdk 29 (Android 10) · targetSdk 36 (Android 16)
+**Artifact:** `Mk_System_Monitor.apk` · 356 KB · `versionCode 2` · minSdk 29 (Android 10) · targetSdk 36 (Android 16)
 
-### মনিটরিং
-- হোম ড্যাশবোর্ডে CPU, RAM, ব্যাটারি ও তাপমাত্রার সারসংক্ষেপ, সাথে লাইভ আপডেট।
-- CPU: মোট ব্যবহার, প্রতিটি কোরের আলাদা লোড (৪-কলাম গ্রিড), ক্লক স্পিড, কোর সংখ্যা ও আর্কিটেকচার।
-- GPU: রেন্ডারার ও লোড, রিফ্রেশ রেট-অনুযায়ী FPS, GPU তাপমাত্রা; Adreno sysfs সহ একাধিক সোর্স।
-- RAM: ব্যবহৃত / ফ্রি / ক্যাশ / মোট এবং LPDDR টাইপ।
-- ব্যাটারি: Charging / Discharging / Full / Not Charging সঠিক শনাক্তকরণ, চার্জিং স্পিড (W),
-  কারেন্টের সঠিক একক ও চিহ্ন, ভোল্টেজ, তাপমাত্রা, স্বাস্থ্য, Design / Full Charge / Remaining ক্যাপাসিটি।
-- থার্মাল: থার্মাল জোন থেকে CPU/GPU/ব্যাটারি/চার্জার/স্কিন তাপমাত্রা, সর্বোচ্চ তাপমাত্রা।
-- স্টোরেজ: ইন্টার্নাল ও রিমুভেবল SD-র সঠিক `long` বাইট হিসাব, রিং গ্রাফে।
-- নেটওয়ার্ক: লাইভ ডাউনলোড/আপলোড, পিং, টপ সাইট, Wi-Fi লিংক স্পিড, সংযোগের ধরন।
+### Monitoring
+- Home dashboard summarises CPU, RAM, battery and temperature with live updates.
+- CPU: total load, per-core load, clock speed, core count and architecture.
+- GPU: renderer and load, refresh-rate-accurate FPS, GPU temperature; several sources including Adreno sysfs.
+- RAM: used / free / cached / total, memory type, history graph.
+- Battery: correct Charging / Discharging / Full / Not Charging detection, charging speed (W),
+  current with the right unit and sign, voltage, temperature, health, design / full charge / remaining capacity.
+- Thermal: CPU/GPU/battery/charger/skin temperatures from thermal zones, plus maximum temperature.
+- Storage: exact `long` byte counts for internal and removable SD storage, shown as rings.
+- Network: live download/upload, ping, top sites, Wi-Fi link speed, connection type.
 
-### অ্যাপ ব্যবস্থাপনা
-- Apps ট্যাবে সব / ইউজার / সিস্টেম / চলমান ফিল্টার, নাম বা প্যাকেজ দিয়ে সার্চ, সাজানোর অপশন।
-- অ্যাপ ইনফো ডিটেইল স্ক্রিন, Clear Data, Force Stop, আনইনস্টল কনফার্মেশন।
-- প্রোটেক্টেড সিস্টেম অ্যাপের জন্য **Uninstall via ADB (No Root)** ডায়ালগ — কপিযোগ্য
-  `adb shell pm uninstall -k --user 0 <pkg>` ও `adb shell cmd package install-existing <pkg>` কমান্ড।
-- APK ও অ্যাপ সাইজ (split APK সহ) প্রদর্শন।
+### App management
+- Apps tab with All / User / System / Running filters, search by name or package, and sorting.
+- App details screen, Clear Data, Force Stop and an uninstall confirmation.
+- **Uninstall via ADB (No Root)** dialog for protected system packages, with copyable
+  `adb shell pm uninstall -k --user 0 <pkg>` and `adb shell cmd package install-existing <pkg>` commands.
+- APK and app sizes (including split APKs).
 
-### নতুন ফিচার
-- **পার-অ্যাপ ইন্টারনেট ব্লকার (রুট ছাড়াই):** লোকাল `VpnService` ভিত্তিক ফায়ারওয়াল; শুধু ব্লক করা
-  অ্যাপের ট্রাফিক আটকে যায়, বাকি অ্যাপ VPN-এর বাইরে স্বাভাবিক গতিতে চলে।
-  তালিকা ও স্ট্যাটাস সংরক্ষিত থাকে, বুটের পর পুনরুদ্ধার হয়।
-- **অ্যাপভিত্তিক RAM:** চলমান অ্যাপের PSS (MB), ঐচ্ছিক Root Scan (su থাকলে), OS-সীমাবদ্ধ অ্যাপে
-  “OS Restricted” লেবেল — কোনো অনুমান করা সংখ্যা নয়।
-- **আজকের অ্যাপ ডেটা ব্যবহার:** `NetworkStatsManager` দিয়ে স্থানীয় মধ্যরাত থেকে অ্যাপভিত্তিক
-  ডাউনলোড/আপলোড, টগল করে বিস্তারিত।
-- **প্রথম চালুর Permission Onboarding:** Usage Access, Notification ও VPN অনুমতি ধাপে ধাপে চাওয়া,
-  এক নজরে স্ট্যাটাস ব্যাজ।
-- **About & Privacy** পেজ (Quick Access-এর নিচে) — ডেভেলপার পরিচিতি, যোগাযোগ ও প্রাইভেসি তথ্য।
+### New features
+- **Per-app internet blocker (no root):** a local `VpnService` firewall; only blocked apps lose traffic,
+  everything else keeps normal speed outside the VPN. The list and its status persist and are restored after boot.
+- **Per-app RAM:** PSS (MB) of running apps, optional root scan when `su` exists, and an
+  "OS Restricted" label for apps Android will not report — no estimated numbers.
+- **Today's app data usage:** per-app download/upload since local midnight through `NetworkStatsManager`, expandable.
+- **First-launch permission onboarding:** Usage Access, Notifications and VPN requested step by step with status badges.
+- **About & Privacy** page (bottom of Quick Access) with developer, contact and privacy information.
 
-### চিপসেট শনাক্তকরণ
-- নতুন `ChipsetDatabase`: Snapdragon, MediaTek Dimensity/Helio, Samsung Exynos, Google Tensor,
-  Unisoc, HiSilicon Kirin, Rockchip ও x86 প্ল্যাটফর্মের সঠিক বাণিজ্যিক নাম।
-- একাধিক সিগন্যাল একসাথে ব্যবহার — `Build.SOC_*` (API 31+), সিস্টেম প্রপার্টি, `/sys/devices/soc0/*`,
-  `/proc/cpuinfo` (implementer/part), ডিভাইস-ট্রি `compatible`, GPU রেন্ডারার ও ক্লক-বিন।
-- ডিভাইস মডেল কখনো হার্ডকোড করা হয় না; অনিশ্চিত হলে সৎভাবে `Unknown Chipset`।
+### Chipset detection
+- New `ChipsetDatabase` with correct commercial names for Snapdragon, MediaTek Dimensity/Helio,
+  Samsung Exynos, Google Tensor, Unisoc, HiSilicon Kirin, Rockchip and x86 platforms.
+- Several signals combined: `Build.SOC_*` (API 31+), system properties, `/sys/devices/soc0/*`,
+  `/proc/cpuinfo` (implementer/part), device-tree `compatible`, GPU renderer and clock bins.
+- Device model is never hard-coded; when uncertain the app honestly reports `Unknown Chipset`.
 
-### পারফরম্যান্স ও স্থিতিশীলতা
-- টেলিমেট্রি পোলিং UI থ্রেডের বাইরে; ট্যাব-অনুযায়ী পোলিং, `Choreographer` FPS কেবল প্রয়োজনীয় ট্যাবে।
-- `SharedPreferences` ইন-মেমোরি ক্যাশ (ব্লক-চেক O(1)), থার্মাল জোন ও CPU ফ্রিকোয়েন্সি ক্যাশ,
-  regex-মুক্ত `meminfo` পার্সার, অ্যাপ আইকন ক্যাশে eviction।
-- থিম/ভাষা বদলালেও লাইভ গ্রাফের হিস্টোরি সংরক্ষিত থাকে।
-- `EGL_DEFAULT_DISPLAY` টার্মিনেট না করার কারণে স্টার্টআপ ক্র্যাশ সংশোধন, ক্র্যাশ ফলব্যাক স্ক্রিন।
+### Performance and stability
+- Telemetry polling runs off the UI thread; polling follows the active tab, and `Choreographer` FPS bits run only on tabs that need them.
+- In-memory `SharedPreferences` cache (O(1) block checks), thermal-zone and CPU-frequency caches,
+  a regex-free `meminfo` parser, and app-icon cache eviction.
+- Live graph history survives theme and language changes.
+- Fixed a startup crash caused by not terminating `EGL_DEFAULT_DISPLAY`; added a crash fallback screen.

@@ -1,140 +1,140 @@
 ==========================================================
- MK SYSTEM MONITOR  v1.1.0  —  Android 10+ (root নয়)
+ MK SYSTEM MONITOR  v1.1.0  --  Android 10+  (no root)
 ==========================================================
 
-কী আছে
-   CPU, GPU, RAM, ব্যাটারি, তাপমাত্রা, স্টোরেজ, নেটওয়ার্ক
-   অ্যাপ ম্যানেজার, অ্যাপভিত্তিক RAM ও ডেটা ব্যবহার
-   রুট ছাড়াই অ্যাপের ইন্টারনেট ব্লকার
-   বাংলা / English, ডার্ক / লাইট থিম
+WHAT YOU GET
+   CPU, GPU, RAM, battery, temperature, storage, network
+   App manager, per-app RAM and per-app data usage
+   No-root per-app internet blocker
+   English / Bangla, light / dark theme
 
-সাইজ    356 KB (APK)  ·  ইনস্টল প্রায় 2 MB
-প্যাকেজ  com.mk.systemmonitor
-চাহিদা  Android 10 (API 29) – Android 16 (API 36)
+SIZE     356 KB (APK)  -  about 2 MB installed
+PACKAGE  com.mk.systemmonitor
+REQUIRES Android 10 (API 29) -- Android 16 (API 36)
 
 
 ----------------------------------------------------------
- ধাপ ১ — ডাউনলোড
+ STEP 1 -- DOWNLOAD
 ----------------------------------------------------------
-   ১.1  এই লিংকে যান:
+   1.1  Open this link:
         https://github.com/Mk4u-Me/mk-system-monitor/releases/latest
-        অথবা সরাসরি:
+        or download directly:
         https://github.com/Mk4u-Me/mk-system-monitor/releases/latest/download/Mk_System_Monitor.apk
 
-   ১.2  ফাইল: Mk_System_Monitor.apk  →  Download ফোল্ডারে সেভ হবে।
+   1.2  File: Mk_System_Monitor.apk  ->  saved in your Download folder.
 
 
 ----------------------------------------------------------
- ধাপ ২ — ইনস্টল
+ STEP 2 -- INSTALL
 ----------------------------------------------------------
-   ২.1  Files / Chrome-এর Downloads থেকে ফাইলটি ট্যাপ করুন।
-   ২.2  "For your security, your phone is not allowed to install
-        unknown apps" এলে  →  Settings  →  চালু করুন
-        (Allow from this source / Install unknown apps)।
-   ২.3  Install ট্যাপ করুন।
-   ২.4  Play Protect সতর্কতা এলে  →  More details  →  Install anyway।
-   ২.5  Open ট্যাপ করে অ্যাপ চালু করুন।
-
-
-----------------------------------------------------------
- ধাপ ৩ — অনুমতি (প্রথমবার)
-----------------------------------------------------------
-   ৩.1  অ্যাপ নিজেই Setup Permissions স্ক্রিন দেখাবে।
-
-        • Usage Access  →  Settings → Special app access →
-          Usage access → MK System Monitor → Allow
-          (অ্যাপভিত্তিক ডেটা ও চলমান অ্যাপের জন্য)
-
-        • Notifications →  Allow
-          (ইন্টারনেট ব্লকার চালু থাকলে নোটিফিকেশনের জন্য)
-
-        • VPN  →  OK
-          (শুধু লোকাল ফায়ারওয়াল; কোনো সার্ভারে ডেটা যায় না)
-
-   ৩.2  পরে Settings ট্যাব → Permissions থেকেও বদলানো যাবে।
+   2.1  Tap the file from Files / Chrome downloads.
+   2.2  If you see "For your security, your phone is not allowed to install
+        unknown apps"  ->  tap Settings and allow it
+        (Allow from this source / Install unknown apps).
+   2.3  Tap Install.
+   2.4  If Play Protect warns  ->  More details  ->  Install anyway.
+   2.5  Tap Open to start the app.
 
 
 ----------------------------------------------------------
- ধাপ ৪ — ব্যবহার
+ STEP 3 -- PERMISSIONS (first launch)
 ----------------------------------------------------------
-   Home      লাইভ সারসংক্ষেপ ও CPU
+   3.1  The app shows its own Setup Permissions screen.
+
+        * Usage Access  ->  Settings -> Special app access ->
+          Usage access -> MK System Monitor -> Allow
+          (needed for per-app data and running apps)
+
+        * Notifications  ->  Allow
+          (status notification while the internet blocker is on)
+
+        * VPN  ->  OK
+          (local firewall only; no data goes to a server)
+
+   3.2  You can change all of this later in Settings -> Permissions.
+
+
+----------------------------------------------------------
+ STEP 4 -- USING THE APP
+----------------------------------------------------------
+   Home      Live summary and CPU overview
    Monitor   CPU / GPU / RAM / Battery / Thermal
-   Apps      সব, ইউজার, সিস্টেম, চলমান — সার্চ, ইনফো,
+   Apps      All, User, System, Running -- search, info,
              Clear Data, Force Stop, Uninstall
-   Tools     স্টোরেজ, নেটওয়ার্ক, আজকের অ্যাপ ডেটা ব্যবহার
-             (এখানেই প্রতিটি অ্যাপের Internet টগল)
-   Settings  ভাষা (বাংলা/English), থিম, ইন্টারভাল,
-             গ্রাফ, অ্যালার্ট, অনুমতি, About & Privacy
+   Tools     Storage, Network, today's per-app data usage
+             (the per-app Internet toggle lives here)
+   Settings  Language (English/Bangla), theme, refresh interval,
+             graphs, alerts, permissions, About & Privacy
 
 
 ----------------------------------------------------------
- ইন্টারনেট ব্লকার
+ INTERNET BLOCKER
 ----------------------------------------------------------
-   Tools → "Today's App Data Usage" কার্ড → অ্যাপের পাশে
-   Internet টগল বন্ধ করুন। ব্লক করা অ্যাপের সব ট্রাফিক আটকে যাবে,
-   বাকি অ্যাপ স্বাভাবিক গতিতে চলবে।
+   Tools -> "Today's App Data Usage" card -> turn off the Internet
+   toggle next to an app. All traffic of that app is blocked while
+   every other app keeps normal speed.
 
-   নোট: Android-এ একসাথে একটাই VPN চালু থাকে। অন্য কোনো VPN
-   অ্যাপ চালু করলে ব্লকার সাময়িকভাবে বন্ধ হবে — ব্লক করা
-   তালিকা মুছে যাবে না, VPN বন্ধ করলে আবার সক্রিয় হবে।
+   NOTE: Android allows only one active VPN. Starting another VPN app
+   pauses the blocker -- the block list is kept, and the blocker
+   resumes when the other VPN is turned off.
 
 
 ----------------------------------------------------------
- সিস্টেম অ্যাপ আনইনস্টল (ADB, রুট ছাড়া)
+ UNINSTALL SYSTEM APPS (ADB, no root)
 ----------------------------------------------------------
-   Apps → সিস্টেম অ্যাপ → ⋮ → "Uninstall via ADB (No Root)"
-   অ্যাপ কমান্ডটি কপি করে দেয়:
+   Apps -> system app -> menu -> "Uninstall via ADB (No Root)"
+   The app copies the command for you:
 
       adb shell pm uninstall -k --user 0 <package-name>
 
-   ফিরিয়ে আনতে:
+   To restore it later:
       adb shell cmd package install-existing <package-name>
 
-   (PC-তে Android Platform Tools ও USB debugging চালু থাকতে হবে।)
+   (Requires Android Platform Tools on a PC and USB debugging enabled.)
 
 
 ----------------------------------------------------------
- সমস্যা ও সমাধান
+ TROUBLESHOOTING
 ----------------------------------------------------------
    "App not installed"
-      → আগে অন্য কী দিয়ে সাইন করা একই অ্যাপ ইনস্টল থাকলে
-        পুরোনোটি আনইনস্টল করে আবার চেষ্টা করুন।
-      → ফাঁকা স্টোরেজ ও সম্পূর্ণ ডাউনলোড নিশ্চিত করুন।
+      -> An older build signed with a different key may be installed.
+         Uninstall the old one and try again.
+      -> Make sure the download completed and there is free storage.
 
-   Play Protect ব্লক করছে
-      → More details → Install anyway
-        অথবা Play Store → Play Protect → সেটিংস → স্ক্যান
-        সাময়িক বন্ধ করে ইনস্টল করে আবার চালু করুন।
+   Play Protect is blocking the install
+      -> More details -> Install anyway
+         or temporarily turn off scanning in Play Store ->
+         Play Protect -> Settings, install, then turn it back on.
 
-   Usage Access চালু হচ্ছে না
-      → Settings → Apps → Special app access → Usage access
-        → MK System Monitor → Allow
-        (Xiaomi/Realme/Oppo-তে Security বা Privacy সেকশনে)
+   Usage Access will not turn on
+      -> Settings -> Apps -> Special app access -> Usage access
+         -> MK System Monitor -> Allow
+         (on Xiaomi/Realme/Oppo look under Security or Privacy)
 
-   তাপমাত্রা দেখাচ্ছে না
-      → সব ফোনে থার্মাল সেন্সর থাকে না; সেন্সর না থাকলে
-        অ্যাপ "Unavailable" দেখায় (অনুমান করে না)।
+   No temperature readings
+      -> Not every phone exposes thermal sensors. When a sensor is
+         missing the app shows "Unavailable" instead of guessing.
 
-   অন্য অ্যাপের RAM দেখাচ্ছে না
-      → Android 10+ এ রুট ছাড়া অন্যের মেমোরি পড়া যায় না।
-        সেই অ্যাপগুলো "OS Restricted" লেবেল পায়।
-
-
-----------------------------------------------------------
- আপডেট
-----------------------------------------------------------
-   নতুন APK নামিয়ে সরাসরি ইনস্টল করুন — আনইনস্টল লাগবে না।
-   সেটিংস ও ব্লক করা অ্যাপের তালিকা অটুট থাকবে।
+   No RAM for other apps
+      -> Android 10+ does not allow reading another app's memory
+         without root. Those apps show the "OS Restricted" label.
 
 
 ----------------------------------------------------------
- যোগাযোগ
+ UPDATES
+----------------------------------------------------------
+   Download the new APK and install it over the old one --
+   no uninstall needed. Settings and the blocked-app list are kept.
+
+
+----------------------------------------------------------
+ CONTACT
 ----------------------------------------------------------
    GitHub   https://github.com/Mk4u-Me/mk-system-monitor
    Website  https://mk4u-me.github.io/mk-system-monitor/
    Telegram https://t.me/mk4u71
    Email    Mk4ume@proton.me
 
-   ডেভেলপার: K. Mustakim (Mk4u-Me)
-   সোর্স কোড প্রকাশ্য নয় — এখানে শুধু ইনস্টলযোগ্য বিল্ড।
+   Developer: K. Mustakim (Mk4u-Me)
+   Source code is not public -- only the installable build is shared.
 ==========================================================
