@@ -1,194 +1,148 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MK System Monitor ডাউনলোড ও ইনস্টল গাইড — Android 10+</title>
-<meta name="description" content="MK System Monitor APK ডাউনলোড ও ইনস্টল করার ধাপে ধাপে বাংলা গাইড — unknown apps অনুমতি, Play Protect সতর্কতা, Usage Access ও VPN অনুমতি, আপডেট এবং সমস্যার সমাধান।">
-<meta name="theme-color" content="#07090d">
+<title>Install MK System Monitor — step-by-step APK guide</title>
+<meta name="description" content="How to download and install MK System Monitor on Android 10 to 16: allowing unknown sources, granting usage access, enabling the internet blocker, and fixing common install errors.">
+<meta name="theme-color" content="#F1F5F9">
 <link rel="icon" href="app-icon.png">
 <style>
   :root{
-    --bg:#07090d; --surface:#0e1218; --card:#121820; --border:#222a35;
-    --text:#e7edf5; --muted:#8b97a8; --dim:#5d6877; --cpu:#f97316;
+    --bg:#F1F5F9; --card:#FFFFFF; --card2:#EEF2F6; --border:#E2E8F0;
+    --text:#0F172A; --muted:#475569; --dim:#526277; --accent:#0E7490; --ok:#15803D; --warn:#C2410C;
+    --maxw:840px;
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  body{
-    background:var(--bg); color:var(--text);
-    font-family:'Hind Siliguri','Noto Sans Bengali','Nirmala UI',-apple-system,'Segoe UI',system-ui,sans-serif;
-    line-height:1.75;
-  }
-  a{color:var(--cpu); text-decoration:none}
+  body{background:var(--bg); color:var(--text); line-height:1.68;
+    font-family:-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif; -webkit-font-smoothing:antialiased}
+  a{color:var(--accent); text-decoration:none}
   a:hover{text-decoration:underline}
   img{max-width:100%;display:block}
-  .wrap{max-width:900px;margin:0 auto;padding:0 18px}
-  header.top{position:sticky;top:0;z-index:40;background:rgba(7,9,13,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
-  .top-in{display:flex;align-items:center;gap:12px;height:64px}
-  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:16px;color:var(--text)}
-  .brand img{width:32px;height:32px;border-radius:9px}
-  .brand small{display:block;font-size:10.5px;color:var(--muted);font-weight:600;letter-spacing:.4px}
-  .top-in .home{margin-left:auto;font-size:14px;font-weight:600;color:var(--muted)}
-  .hero{padding:42px 0 10px}
-  .hero h1{font-size:clamp(24px,4.6vw,34px);letter-spacing:-.4px}
-  .hero p{color:var(--muted);margin-top:12px;font-size:15.5px}
-  .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-  .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:11px;border:1px solid var(--border);background:var(--card);color:var(--text);font-weight:700;font-size:14.5px}
-  .btn:hover{text-decoration:none;border-color:#3b4657}
-  .btn-primary{background:linear-gradient(135deg,#f97316,#d946ef);border-color:transparent;color:#0a0b0e}
-  section{padding:36px 0;border-top:1px solid #141a22}
-  h2{font-size:20px;margin-bottom:14px;letter-spacing:-.2px}
-  ol.steps{list-style:none;counter-reset:s;display:grid;gap:12px}
-  ol.steps li{counter-increment:s;position:relative;padding:14px 16px 14px 54px;background:var(--card);border:1px solid var(--border);border-radius:12px;font-size:14.5px;color:#c6d2e1}
-  ol.steps li::before{content:counter(s);position:absolute;left:14px;top:13px;width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,#f97316,#a855f7);color:#0a0b0e;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
-  code{background:#0a0f15;border:1px solid var(--border);border-radius:6px;padding:1px 6px;font-family:ui-monospace,Consolas,monospace;font-size:12.5px;color:#9fe8ff}
-  .note{background:rgba(251,191,36,.07);border:1px solid rgba(251,191,36,.25);border-radius:12px;padding:14px 16px;color:#e6d6a8;font-size:13.5px;margin-top:16px}
-  details{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:10px}
-  details summary{cursor:pointer;font-weight:700;font-size:14.5px;list-style:none}
-  details summary::-webkit-details-marker{display:none}
-  details summary::before{content:"＋";color:var(--cpu);margin-right:8px;font-weight:800}
-  details[open] summary::before{content:"－"}
-  details p,details ul{margin-top:10px;color:var(--muted);font-size:14px}
-  details ul{padding-left:20px}
-  table{width:100%;border-collapse:collapse;font-size:14px}
-  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--border)}
-  th{color:var(--dim);font-size:12px;text-transform:uppercase;letter-spacing:.4px}
-  .tbl{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:6px;overflow-x:auto}
-  footer{border-top:1px solid #141a22;padding:30px 0 44px;color:var(--muted);font-size:13.5px}
-  .flinks{display:flex;flex-wrap:wrap;gap:16px}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 20px}
+  header.site{background:var(--card); border-bottom:1px solid var(--border)}
+  header.site .inner{display:flex; align-items:center; gap:12px; height:64px}
+  header.site img{width:32px;height:32px;border-radius:9px}
+  header.site .name{font-weight:800; font-size:15.5px}
+  header.site .back{margin-left:auto; font-size:14px; font-weight:600}
+  h1{font-size:clamp(26px,4.6vw,36px); letter-spacing:-.8px; line-height:1.15; margin:38px 0 10px}
+  .lead{color:var(--muted); font-size:16.5px; margin-bottom:26px}
+  h2{font-size:20px; margin:34px 0 12px; letter-spacing:-.3px}
+  h3{font-size:15.5px; margin:18px 0 6px}
+  p{font-size:15px; color:var(--muted); margin-bottom:12px}
+  ol,ul{margin:0 0 14px 20px}
+  li{font-size:15px; color:var(--muted); margin-bottom:8px}
+  strong{color:var(--text)}
+  code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace; font-size:13px;
+    background:var(--card2); padding:2px 6px; border-radius:6px; word-break:break-all; color:var(--text)}
+  .btn{display:inline-flex; align-items:center; gap:9px; padding:13px 20px; border-radius:12px;
+    font-weight:700; font-size:15px; background:linear-gradient(135deg,#0E7490,#155E75); color:#fff;
+    box-shadow:0 8px 22px rgba(14,116,144,.22)}
+  .btn:hover{text-decoration:none; opacity:.94}
+  .card{background:var(--card); border:1px solid var(--border); border-radius:16px; padding:20px;
+    box-shadow:0 2px 10px rgba(15,23,42,.04); margin-bottom:14px}
+  .note{border-left:4px solid var(--accent); background:rgba(14,116,144,.07)}
+  .warn{border-left:4px solid var(--warn); background:rgba(194,65,12,.07)}
+  .ok{border-left:4px solid var(--ok); background:rgba(21,128,61,.07)}
+  .step{display:flex; gap:14px; margin-bottom:16px}
+  .step .n{width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font-weight:800;
+    font-size:13px;display:flex;align-items:center;justify-content:center;flex:0 0 auto;margin-top:2px}
+  .step h3{margin-top:0}
+  footer.site{padding:30px 0 44px; color:var(--dim); font-size:13.5px; border-top:1px solid var(--border); margin-top:36px}
+  footer.site a{color:var(--muted)}
 </style>
 </head>
 <body>
-<header class="top">
-  <div class="wrap top-in">
-    <a class="brand" href="index.html">
-      <img src="app-icon.png" alt="MK System Monitor আইকন">
-      <span>MK System Monitor<small>INSTALL GUIDE</small></span>
-    </a>
-    <a class="home" href="index.html">← মূল পেজ</a>
+
+<header class="site">
+  <div class="wrap inner">
+    <img src="app-icon.png" alt="MK System Monitor icon">
+    <div class="name">MK System Monitor</div>
+    <a class="back" href="index.html">← Back to home</a>
   </div>
 </header>
 
 <main class="wrap">
-  <div class="hero">
-    <h1>MK System Monitor ডাউনলোড</h1>
-    <p>Android 10–16 · রুট ছাড়াই · ৩৫৬ KB · একটি APK ফাইলই যথেষ্ট।</p>
-    <div class="cta">
-      <a class="btn btn-primary" href="https://github.com/Mk4u-Me/mk-system-monitor/releases/latest/download/Mk_System_Monitor.apk">⬇️ APK ডাউনলোড</a>
-      <a class="btn" href="https://github.com/Mk4u-Me/mk-system-monitor/releases">সব রিলিজ</a>
-      <a class="btn" href="index.html">ফিচার ও স্ক্রিনশট</a>
-    </div>
+  <h1>Install guide</h1>
+  <p class="lead">MK System Monitor is distributed as a signed APK from GitHub releases, not through Google Play. This page walks through installing it, granting the right permissions, and fixing the usual errors.</p>
+
+  <div class="card note">
+    <strong>Download:</strong> <a href="https://github.com/Mk4u-Me/mk-system-monitor/releases/latest/download/Mk_System_Monitor.apk">Mk_System_Monitor.apk</a> (356 KB, version 1.1.0, build 2)<br>
+    Requires Android 10 (API 29) or newer. Free, no ads, no account, no internet permission.
   </div>
 
-  <section>
-    <h2>📦 কোন ফাইল নামাবেন</h2>
-    <div class="tbl">
-      <table>
-        <tr><th>ফাইল</th><th>কাদের জন্য</th></tr>
-        <tr><td><code>Mk_System_Monitor.apk</code></td><td>সব Android 10+ ডিভাইস (arm64 / arm32) — এটাই একমাত্র ইনস্টলার।</td></tr>
-      </table>
-    </div>
-    <div class="note">🔵 সবসময় এই পেজ বা অফিসিয়াল GitHub রিলিজ থেকেই নামান — অন্য জায়গার ফাইল পরিবর্তিত থাকতে পারে।</div>
-  </section>
+  <h2>Step 1 — Download the APK</h2>
+  <p>Open the download link on the phone itself. Chrome will warn that this type of file can harm your device — that is the standard warning for any APK downloaded outside the Play Store. Tap <strong>Download anyway</strong>.</p>
 
-  <section>
-    <h2>🧭 ধাপে ধাপে ইনস্টল</h2>
-    <ol class="steps">
-      <li>ব্রাউজারে <b>⬇️ APK ডাউনলোড</b> চাপুন। ফাইলটি <code>Download</code> ফোল্ডারে <code>Mk_System_Monitor.apk</code> নামে আসবে।</li>
-      <li>Downloaded ফাইলটি খুলুন। প্রথমবার Android জিজ্ঞেস করবে — <b>Settings</b> → <b>Allow from this source</b> চালু করুন (Chrome / Files অ্যাপের জন্য একবারই লাগে)।</li>
-      <li>প্যাকেজ ইনস্টলার স্ক্রিনে <b>Install</b> চাপুন। Google Play Protect “unknown app” সতর্কতা দিলে <b>More details → Install anyway</b> চাপুন।</li>
-      <li>অ্যাপ খুলুন। প্রথম স্ক্রিনে <b>Setup Permissions</b> আসবে — <b>Usage Access</b> চালু করুন (<code>Settings → Special app access → Usage access → MK System Monitor</code>)।</li>
-      <li>Notification অনুমতি দিন (Android 13+), তারপর দরকার হলে <b>VPN</b> অনুমতি দিন — এটি শুধু অ্যাপ-ইন্টারনেট ব্লকারের জন্য, অন্য কোনো VPN নয়।</li>
-      <li>শেষ। হোম ট্যাবে CPU, RAM, ব্যাটারি ও তাপমাত্রা লাইভ দেখা যাবে। নিচের ট্যাবগুলোর নাম: <b>Home · Monitor · Apps · Tools · Settings</b>।</li>
-    </ol>
-  </section>
+  <h2>Step 2 — Allow installs from this source</h2>
+  <p>When the APK opens, Android asks for permission to install unknown apps for that one source (Chrome, Files, or your file manager):</p>
+  <ol>
+    <li>Tap <strong>Settings</strong> in the prompt.</li>
+    <li>Enable <strong>Allow from this source</strong>.</li>
+    <li>Press back and tap <strong>Install</strong>.</li>
+  </ol>
+  <p>If Play Protect shows a scan dialog, choose <strong>Install anyway</strong>. The build is signed, but it is not in the Play database.</p>
 
-  <section>
-    <h2>✨ যা যা আছে</h2>
-    <details open><summary>লাইভ মনিটরিং</summary>
-      <p>CPU মোট ও পার-কোর লোড, ক্লক স্পিড, আর্কিটেকচার; GPU লোড, FPS ও তাপমাত্রা; RAM ব্যবহার/ফ্রি/ক্যাশ;
-      ব্যাটারি শতাংশ, চার্জিং স্পিড, ভোল্টেজ, তাপমাত্রা, স্বাস্থ্য; থার্মাল জোন; ইন্টার্নাল ও এক্সটার্নাল স্টোরেজ।</p>
-    </details>
-    <details><summary>অ্যাপ ম্যানেজার</summary>
-      <p>সব/ইউজার/সিস্টেম/চলমান ফিল্টার, নাম বা প্যাকেজ দিয়ে সার্চ, অ্যাপ ইনফো, Clear Data, Force Stop, আনইনস্টল;
-      প্রোটেক্টেড সিস্টেম অ্যাপের জন্য <b>Uninstall via ADB (No Root)</b> কমান্ড কপি করার সুবিধা।</p>
-    </details>
-    <details><summary>নেটওয়ার্ক ও ডেটা</summary>
-      <p>লাইভ ডাউনলোড/আপলোড স্পিড, পিং, টপ সাইট এবং আজকের অ্যাপভিত্তিক ডেটা ব্যবহার (Usage Access দরকার)।</p>
-    </details>
-    <details><summary>ইন্টারনেট ব্লকার (রুট ছাড়াই)</summary>
-      <p>Tools → আজকের ডেটা ব্যবহার কার্ডে প্রতিটি অ্যাপের পাশে <b>Internet</b> টগল। ব্লক করা অ্যাপের সব ট্রাফিক আটকে যায়,
-      বাকি অ্যাপ স্বাভাবিক গতিতে চলে। ফোন রিস্টার্টের পরও নিয়ম বহাল থাকে (VPN অনুমতি থাকলে)।</p>
-    </details>
-    <details><summary>বাংলা / English ও থিম</summary>
-      <p>Settings থেকে ভাষা (বাংলা বা English), থিম (ডার্ক / লাইট / সিস্টেম), রিফ্রেশ ইন্টারভাল, গ্রাফ ও অ্যালার্ট পছন্দ।</p>
-    </details>
-  </section>
+  <h2>Step 3 — First launch and permissions</h2>
+  <p>MK System Monitor opens on the Home tab and shows a permission card. Each permission is optional except where noted:</p>
+  <div class="step"><div class="n">1</div><div>
+    <h3>Usage access <span style="color:var(--warn);font-size:13px">recommended</span></h3>
+    <p>Needed for running apps, today's per-app data usage and accurate storage sizes. Settings → Apps → Special access → Usage access → MK System Monitor → Allow.</p>
+  </div></div>
+  <div class="step"><div class="n">2</div><div>
+    <h3>Notifications <span style="color:var(--dim);font-size:13px">optional</span></h3>
+    <p>Only used for the status notification while the internet blocker is running.</p>
+  </div></div>
+  <div class="step"><div class="n">3</div><div>
+    <h3>VPN permission <span style="color:var(--dim);font-size:13px">only for the blocker</span></h3>
+    <p>Asked the first time you block an app. It creates a local, on-device tunnel; no traffic leaves your phone.</p>
+  </div></div>
 
-  <section>
-    <h2>🖥️ সিস্টেম চাহিদা</h2>
-    <div class="tbl">
-      <table>
-        <tr><th>বিষয়</th><th>চাহিদা</th></tr>
-        <tr><td>Android</td><td>১০ (API 29) বা তার উপরে — API 36 পর্যন্ত</td></tr>
-        <tr><td>রুট</td><td>লাগে না</td></tr>
-        <tr><td>ডিস্ক</td><td>APK ৩৫৬ KB, ইনস্টল প্রায় ২ MB</td></tr>
-        <tr><td>ইন্টারনেট</td><td>অ্যাপের ইন্টারনেট অনুমতি নেই</td></tr>
-      </table>
-    </div>
-  </section>
+  <h2>Step 4 — Choose theme and language</h2>
+  <p>Settings → Appearance. Theme: <strong>Light</strong> (white), <strong>Dark</strong>, or <strong>System</strong>. Language: <strong>English</strong> or <strong>বাংলা</strong>. Monitoring refresh is 1.2 s by default and can be changed there too.</p>
 
-  <section>
-    <h2>🔧 সমস্যা ও সমাধান</h2>
-    <details><summary>“App not installed” দেখাচ্ছে</summary>
-      <p><b>কারণ:</b> আগে অন্য কোনো কী দিয়ে সাইন করা একই প্যাকেজ ইনস্টল থাকলে Android নতুন করে ইনস্টল করতে দেয় না।</p>
-      <ul>
-        <li>পুরোনো <b>MK System Monitor</b> আনইনস্টল করে আবার ইনস্টল করুন।</li>
-        <li>যথেষ্ট ফাঁকা স্টোরেজ আছে কিনা দেখুন।</li>
-        <li>ফাইলটি অর্ধেক ডাউনলোড হয়েছে কিনা দেখুন — রিলিজ পেজ থেকে আবার নামান।</li>
-      </ul>
-    </details>
-    <details><summary>Play Protect ব্লক করছে</summary>
-      <p>Play Store → প্রোফাইল → <b>Play Protect</b> → ⚙️ → “Scan apps with Play Protect” সাময়িকভাবে বন্ধ করে ইনস্টল করুন,
-      এরপর আবার চালু করে দিন। অথবা সতর্কতার স্ক্রিনে <b>More details → Install anyway</b>।</p>
-    </details>
-    <details><summary>Usage Access চালু হচ্ছে না</summary>
-      <p>সেটিংসে সরাসরি যান: <code>Settings → Apps → Special app access → Usage access → MK System Monitor → Allow usage tracking</code>।
-      কিছু ফোনে (Xiaomi, Realme, Oppo) এই অপশন <b>Security</b> বা <b>Privacy</b> সেকশনে থাকে।</p>
-    </details>
-    <details><summary>তাপমাত্রা বা ফ্যান স্পিড দেখাচ্ছে না</summary>
-      <p>সব ফোনে থার্মাল জোন বা ফ্যান সেন্সর থাকে না। যেখানে সেন্সর নেই, সেখানে অ্যাপ অনুমান না করে
-      “Unavailable” দেখায়।</p>
-    </details>
-    <details><summary>ইন্টারনেট ব্লকার চালু হচ্ছে না</summary>
-      <p>Android-এ একসাথে একটাই VPN চলতে পারে। অন্য কোনো VPN (বা Private DNS-নির্ভর VPN অ্যাপ) চালু থাকলে সেটি আগে বন্ধ করুন।
-      ব্লকার চালু থাকলে নোটিফিকেশন শেডে একটি স্থায়ী নোটিফিকেশন দেখাবে — সেটি বন্ধ করলেই ব্লকিং বন্ধ হবে।</p>
-    </details>
-    <details><summary>অ্যাপের RAM দেখাচ্ছে না</summary>
-      <p>Android 10+ এ রুট ছাড়া অন্য অ্যাপের মেমোরি পড়া যায় না। অ্যাপ শুধু OS-প্রদত্ত তথ্য দেখায় এবং বাকিগুলোকে
-      “OS Restricted” বলে চিহ্নিত করে।</p>
-    </details>
-  </section>
+  <h2>Common problems</h2>
 
-  <section>
-    <h2>🔄 আপডেট</h2>
-    <p style="color:var(--muted);font-size:14.5px">
-      নতুন ভার্সন এলে এই পেজ বা <a href="https://github.com/Mk4u-Me/mk-system-monitor/releases">রিলিজ পেজ</a> থেকে নতুন APK নামিয়ে
-      সরাসরি ইনস্টল করে দিন — আগের ভার্সন আনইনস্টল করার দরকার নেই, সেটিংস ও ব্লক করা অ্যাপের তালিকা অটুট থাকবে।
-    </p>
-  </section>
+  <h3>"App not installed" or "package appears to be invalid"</h3>
+  <p>An older build of MK System Monitor signed with a different key is already installed. Uninstall it first (long-press the icon → App info → Uninstall), then install this APK.</p>
+
+  <h3>Nothing happens when I tap the APK</h3>
+  <p>Some file managers block APK launching. Open the download notification instead, or open the file from <strong>Files → Downloads</strong> with the system installer.</p>
+
+  <h3>Storage and app sizes show "--"</h3>
+  <p>Grant usage access. Without it Android hides per-app storage and daily data figures.</p>
+
+  <h3>The internet blocker does not block</h3>
+  <p>Grant the VPN prompt when it appears, and check that another VPN app is not already active — Android allows only one at a time. The blocker's status bar in Tools → Network shows whether it is running, paused, or off.</p>
+
+  <h3>GPU percentage shows "Unavailable" or "OS Restricted"</h3>
+  <p>That is the device, not a bug: Android restricts direct GPU load and GPU temperature on many phones. The app shows real display FPS and the GPU renderer instead.</p>
+
+  <h3>Values look stale</h3>
+  <p>Monitoring pauses when the app is in the background, which is intentional for battery life. Bring it back to the foreground and it resumes.</p>
+
+  <h2>Verify your download</h2>
+  <p>SHA-256 of the published 1.1.0 APK:</p>
+  <div class="card"><code>119c0edeac4ff0f7250c9a5ec36cd0462574c94347909f76d2c3c2c5cdd9dbdb</code></div>
+
+  <h2>Uninstall</h2>
+  <p>Long-press the app icon → <strong>App info</strong> → <strong>Uninstall</strong>. If the internet blocker is running, it stops with the app; no VPN profile is left behind.</p>
+
+  <div class="card ok" style="margin-top:22px">
+    <strong>Privacy:</strong> the app has no internet permission. Hardware, storage, network and app readings are processed only on your device.
+  </div>
+
+  <p style="margin-top:22px"><a class="btn" href="https://github.com/Mk4u-Me/mk-system-monitor/releases/latest/download/Mk_System_Monitor.apk">⬇ Download the APK</a></p>
 </main>
 
-<footer>
+<footer class="site">
   <div class="wrap">
-    <div class="flinks">
-      <a href="index.html">মূল পেজ</a>
-      <a href="https://github.com/Mk4u-Me/mk-system-monitor">GitHub</a>
-      <a href="https://github.com/Mk4u-Me/mk-system-monitor/releases">রিলিজ</a>
-      <a href="https://t.me/mk4u71">Telegram</a>
-      <a href="mailto:Mk4ume@proton.me">Mk4ume@proton.me</a>
-    </div>
-    <div style="margin-top:14px">🦺 ডেভেলপার: <b>K. Mustakim (Mk4u-Me)</b> · © 2026 MK System Monitor</div>
+    <strong style="color:var(--text)">MK System Monitor</strong> · Developer by Khondoker Mustakim ·
+    <a href="index.html">Home</a> ·
+    <a href="https://github.com/Mk4u-Me/mk-system-monitor">GitHub</a> ·
+    <a href="https://t.me/mk4u71">Telegram</a>
   </div>
 </footer>
+
 </body>
 </html>

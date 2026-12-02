@@ -21,13 +21,17 @@ CPU · GPU · RAM · ব্যাটারি · তাপমাত্রা · 
 
 <div align="center">
 
-| হোম ড্যাশবোর্ড | গ্রাফিক্স ও মেমোরি | ব্যাটারি ও তাপমাত্রা |
+| হোম ড্যাশবোর্ড | CPU মনিটর | RAM মনিটর |
 |:--:|:--:|:--:|
-| <img src="docs/screenshots/01-dashboard.png" width="240"> | <img src="docs/screenshots/02-graphics-memory.png" width="240"> | <img src="docs/screenshots/03-battery-thermal.png" width="240"> |
+| <img src="docs/screenshots/01-home-dashboard.png" width="240"> | <img src="docs/screenshots/02-monitor-cpu.png" width="240"> | <img src="docs/screenshots/03-monitor-ram.png" width="240"> |
 
-| স্টোরেজ ও চলমান অ্যাপ | অ্যাপ ম্যানেজার | নেটওয়ার্ক ও ডেটা |
+| ব্যাটারি মনিটর | অ্যাপস ম্যানেজার | স্টোরেজ ম্যানেজার |
 |:--:|:--:|:--:|
-| <img src="docs/screenshots/04-storage-running-apps.png" width="240"> | <img src="docs/screenshots/05-app-manager.png" width="240"> | <img src="docs/screenshots/06-network-data.png" width="240"> |
+| <img src="docs/screenshots/04-monitor-battery.png" width="240"> | <img src="docs/screenshots/05-apps-manager.png" width="240"> | <img src="docs/screenshots/06-tools-storage.png" width="240"> |
+
+| নেটওয়ার্ক ও ডেটা ব্যবহার | | |
+|:--:|:--:|:--:|
+| <img src="docs/screenshots/07-tools-network.png" width="240"> | | |
 
 </div>
 
