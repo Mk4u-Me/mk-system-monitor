@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MK System Monitor — Android ১০+ এর জন্য লাইভ CPU · GPU · RAM · ব্যাটারি মনিটর</title>
+<meta name="description" content="MK System Monitor — Android ১০ থেকে ১৬-এর জন্য ফ্রি সিস্টেম মনিটর। লাইভ CPU, GPU, RAM, ব্যাটারি, তাপমাত্রা, স্টোরেজ, নেটওয়ার্ক, অ্যাপ ম্যানেজার আর রুট ছাড়াই অ্যাপের ইন্টারনেট ব্লকার। এপিকে ডাউনলোড করুন।">
+<meta name="theme-color" content="#07090d">
+<link rel="icon" href="app-icon.png">
+<style>
+  :root{
+    --bg:#07090d; --surface:#0e1218; --card:#121820; --border:#222a35;
+    --text:#e7edf5; --muted:#8b97a8; --dim:#5d6877;
+    --cpu:#f97316; --gpu:#a855f7; --ram:#22d3ee; --bat:#4ade80; --net:#f43f5e; --temp:#fbbf24;
+    --maxw:1080px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg); color:var(--text);
+    font-family:'Hind Siliguri','Noto Sans Bengali','Nirmala UI',-apple-system,'Segoe UI',system-ui,sans-serif;
+    line-height:1.72; -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--cpu); text-decoration:none}
+  a:hover{text-decoration:underline}
+  img{max-width:100%; display:block}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 18px}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px; justify-content:center;
+    padding:13px 22px; border-radius:12px; font-weight:700; font-size:15px;
+    border:1px solid var(--border); background:var(--card); color:var(--text);
+    transition:transform .12s ease, border-color .12s ease, background .12s ease;
+  }
+  .btn:hover{transform:translateY(-1px); text-decoration:none; border-color:#3b4657}
+  .btn-primary{
+    background:linear-gradient(135deg,#f97316,#d946ef); border-color:transparent; color:#0a0b0e;
+  }
+  .btn-primary:hover{border-color:transparent}
+  .btn-ghost{background:transparent}
+
+  /* header */
+  header.top{
+    position:sticky; top:0; z-index:40; background:rgba(7,9,13,.86);
+    backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--border);
+  }
+  .top-in{display:flex; align-items:center; gap:12px; height:64px}
+  .brand{display:flex; align-items:center; gap:10px; font-weight:800; font-size:16px; color:var(--text)}
+  .brand img{width:32px; height:32px; border-radius:9px}
+  .brand small{display:block; font-size:10.5px; color:var(--muted); font-weight:600; letter-spacing:.4px}
+  nav.main{margin-left:auto; display:flex; gap:20px; font-size:14px; font-weight:600}
+  nav.main a{color:var(--muted)}
+  nav.main a:hover{color:var(--text); text-decoration:none}
+  @media(max-width:760px){ nav.main{display:none} }
+
+  /* hero */
+  .hero{
+    padding:54px 0 34px; text-align:center; position:relative; overflow:hidden;
+    background:
+      radial-gradient(700px 380px at 18% 0%, rgba(249,115,22,.16), transparent 65%),
+      radial-gradient(700px 380px at 82% 10%, rgba(168,85,247,.16), transparent 65%);
+  }
+  .hero .kicker{
+    display:inline-flex; align-items:center; gap:8px; font-size:12px; font-weight:700;
+    color:#9ef0b8; background:rgba(74,222,128,.1); border:1px solid rgba(74,222,128,.28);
+    padding:5px 12px; border-radius:999px; margin-bottom:18px; letter-spacing:.3px;
+  }
+  .dot{width:7px;height:7px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 4px rgba(74,222,128,.15)}
+  .hero h1{font-size:clamp(28px,5vw,44px); line-height:1.24; letter-spacing:-.5px; font-weight:800}
+  .hero h1 span{
+    background:linear-gradient(120deg,#f97316,#a855f7 55%,#22d3ee);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .hero p.lead{max-width:660px; margin:16px auto 0; color:#aab6c6; font-size:16.5px}
+  .cta{display:flex; flex-wrap:wrap; gap:12px; justify-content:center; margin-top:26px}
+  .hero .ver{color:var(--dim); font-size:13px; margin-top:14px}
+  .specs{
+    display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin:26px auto 0;
+  }
+  .spec{
+    background:rgba(18,24,32,.8); border:1px solid var(--border); border-radius:11px;
+    padding:9px 14px; font-size:13px; color:#b6c2d1; display:flex; gap:8px; align-items:center;
+  }
+  .spec b{color:var(--text)}
+
+  section{padding:54px 0; border-top:1px solid #141a22}
+  h2.sec{font-size:clamp(21px,3.4vw,28px); letter-spacing:-.3px; margin-bottom:8px}
+  p.sec-sub{color:var(--muted); margin-bottom:26px; font-size:15px}
+
+  /* screenshots */
+  .shots{display:grid; grid-template-columns:repeat(3,1fr); gap:18px}
+  @media(max-width:900px){ .shots{grid-template-columns:repeat(2,1fr)} }
+  @media(max-width:560px){ .shots{grid-template-columns:1fr} }
+  .shot{background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:10px; overflow:hidden}
+  .shot img{border-radius:9px; width:100%}
+  .shot figcaption{font-size:12.5px; color:var(--muted); padding:9px 4px 2px; text-align:center}
+
+  /* features */
+  .feats{display:grid; grid-template-columns:repeat(3,1fr); gap:14px}
+  @media(max-width:900px){ .feats{grid-template-columns:repeat(2,1fr)} }
+  @media(max-width:560px){ .feats{grid-template-columns:1fr} }
+  .feat{background:var(--card); border:1px solid var(--border); border-radius:14px; padding:18px}
+  .feat .ic{
+    width:38px; height:38px; border-radius:11px; display:flex; align-items:center; justify-content:center;
+    font-size:18px; margin-bottom:12px; background:rgba(249,115,22,.12); border:1px solid rgba(249,115,22,.22);
+  }
+  .feat h3{font-size:15.5px; margin-bottom:6px}
+  .feat p{font-size:13.5px; color:var(--muted); line-height:1.65}
+
+  /* download box */
+  .dlbox{
+    background:linear-gradient(180deg,#121a22,#0d1219); border:1px solid #2a3441;
+    border-radius:18px; padding:26px;
+  }
+  .dlbox h3{font-size:19px; margin-bottom:6px}
+  .dlbox p{color:var(--muted); font-size:14px}
+  .warn{
+    display:flex; gap:12px; margin-top:18px; padding:14px 16px; border-radius:12px;
+    background:rgba(251,191,36,.07); border:1px solid rgba(251,191,36,.25);
+    color:#e6d6a8; font-size:13.5px; line-height:1.65;
+  }
+  .dlrow{display:flex; flex-wrap:wrap; gap:10px; margin-top:18px}
+  .meta{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-top:20px;
+  }
+  @media(max-width:700px){ .meta{grid-template-columns:repeat(2,1fr)} }
+  .meta div{background:rgba(255,255,255,.03); border:1px solid var(--border); border-radius:10px; padding:10px 12px}
+  .meta span{display:block; font-size:11px; color:var(--dim); letter-spacing:.4px; text-transform:uppercase}
+  .meta b{font-size:13.5px; font-weight:700}
+
+  /* steps */
+  ol.steps{list-style:none; counter-reset:s; display:grid; gap:12px}
+  ol.steps li{
+    counter-increment:s; position:relative; padding:14px 16px 14px 54px;
+    background:var(--card); border:1px solid var(--border); border-radius:12px; font-size:14.5px; color:#c6d2e1;
+  }
+  ol.steps li::before{
+    content:counter(s); position:absolute; left:14px; top:13px; width:26px; height:26px; border-radius:8px;
+    background:linear-gradient(135deg,#f97316,#a855f7); color:#0a0b0e; font-weight:800; font-size:13px;
+    display:flex; align-items:center; justify-content:center;
+  }
+  ol.steps code, .code{
+    background:#0a0f15; border:1px solid var(--border); border-radius:6px; padding:1px 6px;
+    font-family:ui-monospace,Consolas,monospace; font-size:12.5px; color:#9fe8ff;
+  }
+
+  /* faq */
+  details.faq{
+    background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px 16px; margin-bottom:10px;
+  }
+  details.faq summary{cursor:pointer; font-weight:700; font-size:14.5px; list-style:none}
+  details.faq summary::-webkit-details-marker{display:none}
+  details.faq summary::before{content:"＋"; color:var(--cpu); margin-right:8px; font-weight:800}
+  details.faq[open] summary::before{content:"－"}
+  details.faq p{margin-top:10px; color:var(--muted); font-size:14px}
+
+  /* policy */
+  .policy p{color:var(--muted); font-size:14px; margin-bottom:12px}
+  .policy b{color:#cfdae7}
+
+  footer{border-top:1px solid #141a22; padding:34px 0 46px; color:var(--muted); font-size:13.5px}
+  .fgrid{display:flex; flex-wrap:wrap; gap:18px; justify-content:space-between; align-items:center}
+  .flinks{display:flex; flex-wrap:wrap; gap:16px}
+  .dev{margin-top:18px; font-size:13px; color:var(--dim)}
+  .table{width:100%; border-collapse:collapse; font-size:14px}
+  .table th,.table td{text-align:left; padding:10px 12px; border-bottom:1px solid var(--border)}
+  .table th{color:var(--dim); font-weight:600; font-size:12px; text-transform:uppercase; letter-spacing:.4px}
+  .table td code{font-family:ui-monospace,Consolas,monospace; font-size:12.5px; color:#9fe8ff}
+  .card-block{background:var(--card); border:1px solid var(--border); border-radius:14px; padding:8px 6px; overflow-x:auto}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="index.html">
+      <img src="app-icon.png" alt="MK System Monitor আইকন">
+      <span>MK System Monitor<small>ANDROID SYSTEM MONITOR</small></span>
+    </a>
+    <nav class="main">
+      <a href="#screens">স্ক্রিনশট</a>
+      <a href="#features">ফিচার</a>
+      <a href="#download">ডাউনলোড</a>
+      <a href="download.html">ইনস্টল গাইড</a>
+      <a href="#faq">প্রশ্ন</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" style="border-top:0">
+    <div class="wrap">
+      <div class="kicker"><span class="dot"></span> v1.1.0 · ফ্রি · রুট ছাড়াই</div>
+      <h1>আপনার ফোনের <span>প্রতিটি স্পন্দন</span><br>এক নজরে</h1>
+      <p class="lead">
+        CPU, GPU, RAM, ব্যাটারি, তাপমাত্রা, স্টোরেজ ও নেটওয়ার্ক — সব লাইভ ডেটা এক জায়গায়।
+        সাথে অ্যাপ ম্যানেজার, রুট ছাড়াই অ্যাপের ইন্টারনেট ব্লকার আর বাংলা/English ইন্টারফেস।
+      </p>
+      <div class="cta">
+        <a class="btn btn-primary" href="https://github.com/Mk4u-Me/mk-system-monitor/releases/latest/download/Mk_System_Monitor.apk">⬇️ এপিকে ডাউনলোড</a>
+        <a class="btn" href="download.html">📖 ইনস্টল গাইড</a>
+        <a class="btn btn-ghost" href="https://github.com/Mk4u-Me/mk-system-monitor/releases">🐙 রিলিজ</a>
+      </div>
+      <div class="specs">
+        <div class="spec">📱 Android <b>১০ – ১৬</b></div>
+        <div class="spec">📦 সাইজ <b>৩৫৬ KB</b></div>
+        <div class="spec">🔓 <b>রুট লাগে না</b></div>
+        <div class="spec">🚫 <b>ইন্টারনেট অনুমতি নেই</b></div>
+        <div class="spec">🆓 <b>বিজ্ঞাপনহীন</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="screens">
+    <div class="wrap">
+      <h2 class="sec">📸 স্ক্রিনশট</h2>
+      <p class="sec-sub">অ্যাপের ভেতরটা ঠিক কেমন দেখায় — হোম ড্যাশবোর্ড থেকে অ্যাপ ম্যানেজার পর্যন্ত।</p>
+      <div class="shots">
+        <figure class="shot">
+          <img src="screenshots/01-dashboard.png" alt="MK System Monitor হোম ড্যাশবোর্ড ও লাইভ CPU ব্যবহার, ১৬ কোরের পার-কোর লোড, ক্লক স্পিড ও আর্কিটেকচার">
+          <figcaption>হোম ড্যাশবোর্ড · লাইভ CPU, পার-কোর লোড, ক্লক ও আর্কিটেকচার</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="screenshots/02-graphics-memory.png" alt="GPU ব্যবহার, FPS ও তাপমাত্রা; RAM ব্যবহার, ফ্রি/ক্যাশ মেমোরি ও LPDDR টাইপ">
+          <figcaption>গ্রাফিক্স ও মেমোরি · GPU লোড, FPS, RAM ব্যবহার</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="screenshots/03-battery-thermal.png" alt="ব্যাটারি শতাংশ, চার্জিং স্পিড, ভোল্টেজ, স্বাস্থ্য; থার্মাল জোন তাপমাত্রা">
+          <figcaption>ব্যাটারি ও তাপমাত্রা · চার্জিং স্পিড, ভোল্টেজ, থার্মাল জোন</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="screenshots/04-storage-running-apps.png" alt="স্টোরেজ রিং ইন্টার্নাল ও এক্সটার্নাল; চলমান অ্যাপের তালিকা ও ব্যাকগ্রাউন্ড অ্যাপ বন্ধের বাটন">
+          <figcaption>স্টোরেজ ও চলমান অ্যাপ · ইন্টার্নাল/এক্সটার্নাল, এক ট্যাপে স্টপ</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="screenshots/05-app-manager.png" alt="সকল ইনস্টল করা অ্যাপের তালিকা, সার্চ, ইউজার/সিস্টেম ফিল্টার ও আনইনস্টল বাটন">
+          <figcaption>অ্যাপ ম্যানেজার · সার্চ, ইউজার/সিস্টেম ফিল্টার, আনইনস্টল</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="screenshots/06-network-data.png" alt="নেটওয়ার্ক স্পিড, পিং, টপ সাইট এবং অ্যাপভিত্তিক ডাটা ব্যবহারের হিসাব">
+          <figcaption>নেটওয়ার্ক · লাইভ স্পিড, পিং, টপ সাইট ও অ্যাপভিত্তিক ডেটা</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap">
+      <h2 class="sec">💡 ফিচার</h2>
+      <p class="sec-sub">ফোনের ভেতরের প্রতিটি তথ্য, কোনো রুট বা আলাদা অ্যাপ ছাড়াই।</p>
+      <div class="feats">
+        <div class="feat">
+          <div class="ic">🔥</div>
+          <h3>লাইভ CPU মনিটর</h3>
+          <p>মোট ব্যবহার, প্রতিটি কোরের আলাদা লোড, ক্লক স্পিড, কোর সংখ্যা, আর্কিটেকচার ও লাইভ গ্রাফ।</p>
+        </div>
+        <div class="feat">
+          <div class="ic" style="background:rgba(168,85,247,.12);border-color:rgba(168,85,247,.24)">🎮</div>
+          <h3>GPU ও FPS</h3>
+          <p>GPU রেন্ডারার ও লোড, রিফ্রেশ রেট-অনুযায়ী FPS এবং GPU তাপমাত্রা এক কார্ডে।</p>
+        </div>
+        <div class="feat">
+          <div class="ic" style="background:rgba(34,211,238,.12);border-color:rgba(34,211,238,.24)">🧠</div>
+          <h3>RAM ও মেমোরি টাইপ</h3>
+          <p>ব্যবহৃত, ফ্রি, ক্যাশ আর মোট র‍্যাম — সাথে LPDDR টাইপ ও স্বয়ংক্রিয় আপডেট।</p>
+        </div>
+        <div class="feat">
+          <div class="ic" style="background:rgba(74,222,128,.12);border-color:rgba(74,222,128,.24)">🔋</div>
+          <h3>সঠিক ব্যাটারি রিপোর্ট</h3>
+          <p>চার্জিং/ডিসচার্জিং অবস্থা, চার্জিং স্পিড (ওয়াট), কারেন্ট, ভোল্টেজ, তাপমাত্রা, স্বাস্থ্য ও ডিজাইন ক্যাপাসিটি।</p>
+        </div>
+        <div class="feat">
+          <div class="ic" style="background:rgba(251,191,36,.12);border-color:rgba(251,191,36,.24)">🌡️</div>
+          <h3>থার্মাল মনিটর</h3>
+          <p>ডিভাইসের থার্মাল জোন থেকে CPU, GPU, ব্যাটারি, চার্জার ও স্কিনের আসল তাপমাত্রা।</p>
+        </div>
+        <div class="feat">
+          <div class="ic" style="background:rgba(99,102,241,.14);border-color:rgba(99,102,241,.26)">💾</div>
+          <h3>স্টোরেজ ব্রেকডাউন</h3>
+          <p>ইন্টার্নাল ও এক্সটার্নাল (SD) স্টোরেজের সঠিক বাইট হিসাব রিং গ্রাফে।</p>
+        </div>
+        <div class="feat">
+          <div class="ic" style="background:rgba(244,63,94,.12);border-color:rgba(244,63,94,.24)">🌐</div>
+          <h3>নেটওয়ার্ক ও ডেটা</h3>
+          <p>লাইভ ডাউনলোড/আপলোড স্পিড, পিং, টপ সাইট এবং অ্যাপভিত্তিক আজকের ডেটা ব্যবহার।</p>
+        </div>
+        <div class="feat">
+          <div class="ic" style="background:rgba(34,211,238,.12);border-color:rgba(34,211,238,.24)">📦</div>
+          <h3>পূর্ণ অ্যাপ ম্যানেজার</h3>
+          <p>সব/ইউজার/সিস্টেম/চলমান ফিল্টার, নাম-প্যাকেজ সার্চ, অ্যাপ ইনফো, Clear Data, Force Stop ও আনইনস্টল।</p>
+        </div>
+        <div class="feat">
+          <div class="ic" style="background:rgba(74,222,128,.12);border-color:rgba(74,222,128,.24)">🛡️</div>
+          <h3>রুট ছাড়াই ইন্টারনেট ব্লকার</h3>
+          <p>লোকাল VPN ফায়ারওয়াল দিয়ে যেকোনো অ্যাপের ইন্টারনেট বন্ধ করুন — বাকি অ্যাপ স্বাভাবিক গতিতেই চলবে।</p>
+        </div>
+        <div class="feat">
+          <div class="ic" style="background:rgba(168,85,247,.12);border-color:rgba(168,85,247,.24)">📊</div>
+          <h3>অ্যাপভিত্তিক RAM</h3>
+          <p>কোন অ্যাপ কত RAM নিচ্ছে তা MB-তে দেখুন; রুট থাকলে আরও গভীর স্ক্যানও চলে।</p>
+        </div>
+        <div class="feat">
+          <div class="ic" style="background:rgba(249,115,22,.12);border-color:rgba(249,115,22,.24)">🧩</div>
+          <h3>সঠিক চিপসেট শনাক্তকরণ</h3>
+          <p>Snapdragon, Dimensity/Helio, Exynos, Tensor, Kirin, Unisoc — একাধিক হার্ডওয়্যার সিগন্যাল থেকে আসল চিপের নাম।</p>
+        </div>
+        <div class="feat">
+          <div class="ic" style="background:rgba(255,255,255,.06);border-color:#2b3441">🎛️</div>
+          <h3>বাংলা + English, ডার্ক/লাইট</h3>
+          <p>পুরো ইন্টারফেস বাংলা বা English-এ; ডার্ক, লাইট বা সিস্টেম থিম, আর নিজের পছন্দমতো রিফ্রেশ ইন্টারভাল।</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="download">
+    <div class="wrap">
+      <h2 class="sec">⬇️ ডাউনলোড</h2>
+      <p class="sec-sub">একটাই ফাইল — সরাসরি ইনস্টলযোগ্য APK। প্লে স্টোর, অ্যাকাউন্ট বা সাবস্ক্রিপশন লাগে না।</p>
+      <div class="dlbox">
+        <h3>MK System Monitor v1.1.0</h3>
+        <p>Android 10 (API 29) থেকে Android 16 (API 36) পর্যন্ত — arm64 ও arm32 ডিভাইসে চলে।</p>
+        <div class="dlrow">
+          <a class="btn btn-primary" href="https://github.com/Mk4u-Me/mk-system-monitor/releases/latest/download/Mk_System_Monitor.apk">⬇️ APK ডাউনলোড</a>
+          <a class="btn" href="https://github.com/Mk4u-Me/mk-system-monitor/releases">সব রিলিজ</a>
+          <a class="btn btn-ghost" href="download.html">ধাপে ধাপে গাইড</a>
+        </div>
+        <div class="meta">
+          <div><span>ভার্সন</span><b>1.1.0</b></div>
+          <div><span>সাইজ</span><b>356 KB</b></div>
+          <div><span>প্যাকেজ</span><b>com.mk.systemmonitor</b></div>
+          <div><span>মিনিমাম Android</span><b>10</b></div>
+        </div>
+        <div class="warn">
+          <span>⚠️</span>
+          <div>
+            <b>Play Protect সতর্কতা দেখাতে পারে।</b> অ্যাপটি প্লে স্টোরের বাইরে সরাসরি বিতরণ করা হয়, তাই Chrome বা Files অ্যাপ
+            “unknown app” / “সন্দেহজনক ফাইল” সতর্কতা দিতে পারে। <b>Settings → Install anyway</b> চাপলেই ইনস্টল হবে।
+            ফাইলটি সবসময় এই পেজ বা অফিসিয়াল GitHub রিলিজ থেকেই নামান।
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="install">
+    <div class="wrap">
+      <h2 class="sec">📥 ইনস্টলেশন</h2>
+      <p class="sec-sub">তিন মিনিটেই শেষ — কোনো রুট বা পিসি লাগে না।</p>
+      <ol class="steps">
+        <li>উপরের <b>⬇️ APK ডাউনলোড</b> বাটনে চাপ দিয়ে <code>Mk_System_Monitor.apk</code> ফাইলটি নামান।</li>
+        <li>ফাইলটি খুলুন। “Install unknown apps” অনুমতি চাইলে <b>Settings</b> → আপনার ব্রাউজার/Files অ্যাপের জন্য অনুমতিটি চালু করুন।</li>
+        <li><b>Install</b> চাপুন। Play Protect সতর্কতা এলে <b>More details → Install anyway</b>।</li>
+        <li>অ্যাপ খুললে প্রথম স্ক্রিনেই <b>Setup Permissions</b> — Usage Access, Notification ও VPN অনুমতি একে একে দিন।</li>
+        <li>ব্যস। হোম ড্যাশবোর্ডে CPU, RAM, ব্যাটারি ও তাপমাত্রা লাইভ দেখা যাবে; নিচের ট্যাব থেকে Monitor, Apps, Tools, Settings-এ যান।</li>
+      </ol>
+      <p style="margin-top:16px;color:var(--muted);font-size:14px">
+        বিস্তারিত (স্ক্রিন-বাই-স্ক্রিন, সমস্যা হলে সমাধান, অ্যাডবি দিয়ে সিস্টেম অ্যাপ সরানো):
+        <a href="download.html">ডাউনলোড ও ইনস্টল গাইড</a>।
+      </p>
+    </div>
+  </section>
+
+  <section id="req">
+    <div class="wrap">
+      <h2 class="sec">🖥️ সিস্টেম চাহিদা ও অনুমতি</h2>
+      <p class="sec-sub">অ্যাপটি যা চায়, আর কেন চায় — সবটা খোলাখুলি।</p>
+      <div class="card-block" style="margin-bottom:18px">
+        <table class="table">
+          <tr><th>বিষয়</th><th>চাহিদা</th></tr>
+          <tr><td>Android</td><td>১০ (API 29) বা তার উপরে, API 36 পর্যন্ত</td></tr>
+          <tr><td>রুট</td><td>লাগে না (ঐচ্ছিক গভীর স্ক্যানে থাকলে কাজে লাগে)</td></tr>
+          <tr><td>স্টোরেজ</td><td>প্রায় ২ MB ইনস্টল সাইজ, APK ৩৫৬ KB</td></tr>
+          <tr><td>ইন্টারনেট</td><td>অ্যাপের ইন্টারনেট অনুমতিই নেই — কোনো ডেটা বাইরে যায় না</td></tr>
+        </table>
+      </div>
+      <div class="card-block">
+        <table class="table">
+          <tr><th>অনুমতি</th><th>কী কাজে</th></tr>
+          <tr><td><code>PACKAGE_USAGE_STATS</code></td><td>অ্যাপভিত্তিক ডেটা ব্যবহার ও চলমান অ্যাপ দেখতে (Usage Access)</td></tr>
+          <tr><td><code>QUERY_ALL_PACKAGES</code></td><td>ইনস্টল করা সব অ্যাপের তালিকা, সাইজ ও তথ্য</td></tr>
+          <tr><td><code>KILL_BACKGROUND_PROCESSES</code></td><td>ব্যাকগ্রাউন্ড অ্যাপ বন্ধ করার বাটন</td></tr>
+          <tr><td><code>REQUEST_DELETE_PACKAGES</code></td><td>আনইনস্টল ডায়ালগ খোলার জন্য</td></tr>
+          <tr><td><code>ACCESS_NETWORK_STATE</code>, <code>ACCESS_WIFI_STATE</code></td><td>নেটওয়ার্ক স্পিড, Wi-Fi লিংক স্পিড ও সংযোগের ধরন</td></tr>
+          <tr><td><code>FOREGROUND_SERVICE</code>, <code>POST_NOTIFICATIONS</code></td><td>ইন্টারনেট ব্লকার চালু থাকাকালীন নোটিফিকেশন দেখানো</td></tr>
+          <tr><td><code>RECEIVE_BOOT_COMPLETED</code></td><td>ফোন রিস্টার্টের পর ব্লকারের নিয়ম আবার চালু করা</td></tr>
+          <tr><td>VPN (BIND_VPN_SERVICE)</td><td>শুধু লোকাল ফায়ারওয়ালের জন্য — কোনো সার্ভারে সংযোগ হয় না</td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <h2 class="sec">❓ প্রশ্ন ও উত্তর</h2>
+      <p class="sec-sub">ইনস্টলের আগে যা জানা দরকার।</p>
+
+      <details class="faq"><summary>এটা কী অ্যাপ?</summary>
+        <p>MK System Monitor একটি Android সিস্টেম মনিটর — CPU, GPU, RAM, ব্যাটারি, তাপমাত্রা, স্টোরেজ ও নেটওয়ার্কের লাইভ তথ্য,
+        সাথে অ্যাপ ম্যানেজার ও রুট ছাড়াই অ্যাপের ইন্টারনেট ব্লকার। বিজ্ঞাপনহীন, অ্যাকাউন্টহীন, সম্পূর্ণ ফ্রি।</p>
+      </details>
+
+      <details class="faq"><summary>কোন Android-এ চলবে?</summary>
+        <p>Android 10 থেকে Android 16 (API 29–36)। কম ভার্সনে অ্যাপটি ইনস্টল হবে না — এটি ইচ্ছাকৃত, কারণ তাপমাত্রা,
+        ব্যাটারি ও নেটওয়ার্ক স্ট্যাটসের নতুন API-ই এখানে ব্যবহার করা হয়েছে।</p>
+      </details>
+
+      <details class="faq"><summary>ইনস্টল করার সময় সতর্কতা আসছে কেন?</summary>
+        <p>অ্যাপটি প্লে স্টোরের বাইরে সরাসরি বিতরণ করা হয়, তাই Android “unknown source” চেক করে।
+        <b>Settings → Install anyway</b> চাপলেই ইনস্টল হবে। ফাইলটি শুধু এই পেজ বা অফিসিয়াল GitHub রিলিজ থেকে নামান।</p>
+      </details>
+
+      <details class="faq"><summary>রুট লাগবে?</summary>
+        <p>না। সব ফিচার রুট ছাড়াই চলে। রুট থাকলে শুধু “Root Scan” দিয়ে আরও গভীর অ্যাপ-RAM রিপোর্ট পাওয়া যায় — সেটা ঐচ্ছিক।</p>
+      </details>
+
+      <details class="faq"><summary>Usage Access / VPN অনুমতি কেন চায়?</summary>
+        <p><b>Usage Access</b> অ্যাপভিত্তিক ডেটা ব্যবহার আর চলমান অ্যাপ দেখতে লাগে। <b>VPN</b> অনুমতি শুধু লোকাল ফায়ারওয়ালের জন্য —
+        এটি আপনার ফোনের ভেতরেই চলে, কোনো সার্ভারে ট্রাফিক পাঠায় না। ফায়ারওয়াল বন্ধ থাকলে VPN সংযোগও বন্ধ থাকে,
+        আর তখন অন্য VPN অ্যাপ স্বাভাবিকভাবে চলবে।</p>
+      </details>
+
+      <details class="faq"><summary>কিছু অ্যাপের RAM বা ডেটা দেখাচ্ছে না কেন?</summary>
+        <p>Android 10+ এ রুট ছাড়া অন্য অ্যাপের ভেতরের মেমোরি পড়ার অনুমতি নেই (OS-এর সীমাবদ্ধতা)। অ্যাপটি তাই কোনো ভুয়া সংখ্যা
+        দেখায় না — যা OS দেয় তা-ই দেখায়, বাকিগুলোকে “OS Restricted” বলে চিহ্নিত করে। দৈনিক ডেটা ব্যবহার দেখতে Usage Access চালু থাকতে হবে।</p>
+      </details>
+
+      <details class="faq"><summary>সিস্টেম অ্যাপ আনইনস্টল করা যাচ্ছে না</summary>
+        <p>প্রোটেক্টেড <code>/system</code> অ্যাপ Android নিজেই মুছতে দেয় না। অ্যাপের ভেতরে <b>Uninstall via ADB (No Root)</b> অপশন আছে —
+        সেখানে কপি করার মতো কমান্ড দেওয়া থাকে (<code>adb shell pm uninstall -k --user 0 &lt;package&gt;</code>),
+        আর ফিরিয়ে আনার কমান্ডও।</p>
+      </details>
+
+      <details class="faq"><summary>ইন্টারনেট ব্লকার কীভাবে কাজ করে?</summary>
+        <p>অ্যাপটি একটি লোকাল VPN ইন্টারফেস খোলে এবং শুধু আপনি যে অ্যাপগুলো ব্লক করেছেন সেগুলোর ট্রাফিক ধরে রাখে।
+        বাকি অ্যাপ VPN-এর বাইরে স্বাভাবিক গতিতে চলে। Android-এ একসাথে একটাই VPN চালু থাকতে পারে, তাই অন্য কোনো VPN
+        চালু করলে ব্লকারটি সাময়িকভাবে থেমে যাবে (আপনার ব্লক করা তালিকা মুছে যাবে না)।</p>
+      </details>
+
+      <details class="faq"><summary>আপডেট কীভাবে করব?</summary>
+        <p>নতুন ভার্সন এলে এই পেজ বা GitHub রিলিজ থেকে নতুন APK নামিয়ে সরাসরি ইনস্টল করে দিন — সেটিংস ও ব্লক করা অ্যাপের তালিকা
+        মুছে যাবে না। আগের ভার্সনটি আনইনস্টল করার দরকার নেই, যদি সেটিও এখান থেকেই ইনস্টল করা হয়ে থাকে।</p>
+      </details>
+
+      <details class="faq"><summary>অ্যাপের কোনো ইন্টারনেট ব্যবহার আছে?</summary>
+        <p>না — ম্যানিফেস্টে <code>INTERNET</code> অনুমতিই নেই। কোনো ট্র্যাকিং, অ্যানালিটিক্স, অ্যাকাউন্ট বা ক্লাউড সিঙ্ক নেই।
+        সব হিসাব আপনার ফোনেই থাকে।</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="policy">
+    <div class="wrap policy">
+      <h2 class="sec">📘 নীতি</h2>
+      <p class="sec-sub">সংক্ষেপে: ফ্রি, বিজ্ঞাপনহীন, আপনার ডেটা আপনার কাছেই।</p>
+      <p><b>শর্তের গ্রহণযোগ্যতা:</b> অ্যাপটি ব্যবহার করলে আপনি এই শর্তগুলো মেনে নিচ্ছেন। সম্মত না হলে অ্যাপটি ব্যবহার করবেন না।</p>
+      <p><b>ফ্রি সফটওয়্যার:</b> MK System Monitor সম্পূর্ণ ফ্রি — কোনো পেইড ভার্সন, সিরিয়াল কি বা সাবস্ক্রিপশন নেই। কোনো বিজ্ঞাপনও নেই।</p>
+      <p><b>সোর্স কোড:</b> অ্যাপটির সোর্স কোড প্রকাশ্য নয়। এখানে শুধু ইনস্টলযোগ্য বিল্ড, স্ক্রিনশট ও ডকুমেন্টেশন রাখা হয়।</p>
+      <p><b>আপনার ডেটা:</b> অ্যাপটি ইন্টারনেট অনুমতি ছাড়াই তৈরি, তাই কোনো তথ্য বাইরে পাঠানোর সুযোগই নেই। সেটিংস ও ব্লক করা অ্যাপের তালিকা আপনার ফোনের ভেতরেই থাকে।</p>
+      <p><b>সিস্টেম সীমাবদ্ধতা:</b> কিছু তথ্য (যেমন অন্য অ্যাপের মেমোরি) Android নিজেই সীমিত করে রাখে। এসব ক্ষেত্রে অ্যাপ অনুমান করে না, বরং সীমাবদ্ধতা দেখিয়ে দেয়।</p>
+      <p><b>দায়সীমা:</b> অ্যাপটি কোনো ওয়ারেন্টি ছাড়া “যেমন আছে তেমন” ভিত্তিতে দেওয়া হয়। এটি ব্যবহারে সরাসরি বা পরোক্ষ কোনো ক্ষতির জন্য ডেভেলপার দায়ী নন।</p>
+      <p><b>যোগাযোগ:</b> মতামত, বাগ রিপোর্ট বা পরামর্শ — <a href="mailto:Mk4ume@proton.me">Mk4ume@proton.me</a> অথবা Telegram <a href="https://t.me/mk4u71">t.me/mk4u71</a>।</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div class="brand">
+        <img src="app-icon.png" alt="" style="width:28px;height:28px">
+        <span style="font-size:14px">MK System Monitor<small>v1.1.0 · Android 10+</small></span>
+      </div>
+      <div class="flinks">
+        <a href="https://github.com/Mk4u-Me/mk-system-monitor">GitHub</a>
+        <a href="https://github.com/Mk4u-Me/mk-system-monitor/releases">রিলিজ</a>
+        <a href="https://t.me/mk4u71">Telegram</a>
+        <a href="mailto:Mk4ume@proton.me">Mk4ume@proton.me</a>
+        <a href="download.html">ইনস্টল গাইড</a>
+      </div>
+    </div>
+    <div class="dev">
+      🦺 ডেভেলপার: <b>K. Mustakim (Mk4u-Me)</b> · © 2026 MK System Monitor · সোর্স কোড প্রকাশ্য নয়
+    </div>
+  </div>
+</footer>
+</body>
+</html>
