@@ -7,11 +7,11 @@
 **Every beat of your phone, on one screen.**
 CPU · GPU · RAM · battery · temperature · storage · network — plus an app manager and a no-root per-app internet blocker.
 
-[![Download APK](https://img.shields.io/badge/⬇️_APK_Download-v1.1.0-f97316?style=for-the-badge)](https://github.com/Mk4u-Me/mk-system-monitor/releases/latest/download/Mk_System_Monitor.apk)
+[![Download APK](https://img.shields.io/badge/⬇️_APK_Download-v1.1.1-f97316?style=for-the-badge)](https://github.com/Mk4u-Me/mk-system-monitor/releases/latest/download/Mk_System_Monitor.apk)
 [![Website](https://img.shields.io/badge/🌐_Website-mk4u--me.github.io-a855f7?style=for-the-badge)](https://mk4u-me.github.io/mk-system-monitor/)
 [![Android](https://img.shields.io/badge/Android-10_–_16-4ade80?style=for-the-badge)](#-requirements)
 
-**Version 1.1.0** · 356 KB · no root · no ads · no internet permission
+**Version 1.1.1** · 359 KB · no root · no ads · no internet permission
 
 </div>
 
@@ -78,7 +78,7 @@ Step-by-step guide: **[install guide](https://mk4u-me.github.io/mk-system-monito
 | Android | 10 (API 29) – 16 (API 36) |
 | Architecture | arm64-v8a / armeabi-v7a |
 | Root | not required |
-| Size | APK 356 KB · about 2 MB installed |
+| Size | APK 359 KB · about 2 MB installed |
 | Internet | the app has **no** `INTERNET` permission |
 
 ### Permissions and why they exist

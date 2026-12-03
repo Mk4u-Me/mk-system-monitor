@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" translate="no">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -23,6 +23,8 @@
   header.site{background:var(--card); border-bottom:1px solid var(--border)}
   header.site .inner{display:flex; align-items:center; gap:12px; height:64px}
   header.site img{width:32px;height:32px;border-radius:9px}
+  header.site a.brand{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none}
+  header.site a.brand:hover{text-decoration:none}
   header.site .name{font-weight:800; font-size:15.5px}
   header.site nav{margin-left:auto; display:flex; align-items:center; gap:18px; font-size:14px; font-weight:600}
   header.site nav a{color:var(--muted)}
@@ -60,14 +62,22 @@
   .step h3{margin-top:0}
   footer.site{padding:30px 0 44px; color:var(--dim); font-size:13.5px; border-top:1px solid var(--border); margin-top:36px}
   footer.site a{color:var(--muted)}
+
+  header.site .langswitch{display:flex;align-items:center;border:1px solid var(--border);border-radius:9px;
+    overflow:hidden;background:var(--card);font-size:12.5px;font-weight:700;letter-spacing:.02em}
+  header.site .langswitch b{background:var(--accent);color:#fff;padding:7px 9px}
+  header.site .langswitch a{color:var(--muted);padding:7px 9px;text-decoration:none}
+  header.site .langswitch a:hover{color:var(--accent);text-decoration:none}
 </style>
 </head>
 <body>
 
 <header class="site">
   <div class="wrap inner">
-    <img src="app-icon.png?v=2" alt="MK System Monitor icon">
-    <div class="name">MK System Monitor</div>
+    <a class="brand" href="index.html" title="Home">
+      <img src="app-icon.png?v=2" alt="MK System Monitor icon">
+      <span class="name">MK System Monitor</span>
+    </a>
     <nav>
       <a class="txt on" href="download.html">Download</a>
       <a class="txt" href="index.html#features">Features</a>
@@ -80,7 +90,7 @@
       <a class="iconbtn" href="mailto:Mk4ume@proton.me" title="Email" aria-label="Email">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.6 6.6 8.4 6.2 8.4-6.2"/></svg>
       </a>
-      <a class="langbtn" href="about-bn.html" title="বাংলা">বাংলা</a>
+      <span class="langswitch" title="Language / ভাষা"><b>EN</b><a href="about-bn.html" title="বাংলা">বাং</a></span>
     </nav>
   </div>
 </header>
@@ -90,7 +100,7 @@
   <p class="lead">MK System Monitor is distributed as a signed APK from GitHub releases, not through Google Play. This page walks through installing it, granting the right permissions, and fixing the usual errors.</p>
 
   <div class="card note">
-    <strong>Download:</strong> <a href="https://github.com/Mk4u-Me/mk-system-monitor/releases/latest/download/Mk_System_Monitor.apk">Mk_System_Monitor.apk</a> (356 KB, version 1.1.0, build 2)<br>
+    <strong>Download:</strong> <a href="https://github.com/Mk4u-Me/mk-system-monitor/releases/latest/download/Mk_System_Monitor.apk">Mk_System_Monitor.apk</a> (359 KB, version 1.1.1, build 3)<br>
     Requires Android 10 (API 29) or newer. Free, no ads, no account, no internet permission.
   </div>
 
@@ -145,8 +155,8 @@
   <p>Monitoring pauses when the app is in the background, which is intentional for battery life. Bring it back to the foreground and it resumes.</p>
 
   <h2>Verify your download</h2>
-  <p>SHA-256 of the published 1.1.0 APK:</p>
-  <div class="card"><code>119c0edeac4ff0f7250c9a5ec36cd0462574c94347909f76d2c3c2c5cdd9dbdb</code></div>
+  <p>SHA-256 of the published 1.1.1 APK:</p>
+  <div class="card"><code>422c9c1e313d5d413b37f681548762f9417d507e437aebf36a1f5994d0e7f3b4</code></div>
 
   <h2>Uninstall</h2>
   <p>Long-press the app icon → <strong>App info</strong> → <strong>Uninstall</strong>. If the internet blocker is running, it stops with the app; no VPN profile is left behind.</p>

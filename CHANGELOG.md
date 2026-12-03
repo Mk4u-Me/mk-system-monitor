@@ -3,6 +3,14 @@
 All notable changes to MK System Monitor are recorded here.
 Version numbers follow the app's `versionName`.
 
+## v1.1.1 — light theme by default
+
+A fresh install kept opening in dark mode. The default palette is now light, so the
+app matches the screenshots and the site on first launch; Settings → Appearance still
+offers Light, Dark and System.
+
+**Artifact:** `Mk_System_Monitor.apk` · 359 KB · `versionCode 3` · minSdk 29 (Android 10) · targetSdk 36 (Android 16)
+
 ## v1.1.0 — first public release
 
 **Artifact:** `Mk_System_Monitor.apk` · 356 KB · `versionCode 2` · minSdk 29 (Android 10) · targetSdk 36 (Android 16)

@@ -1,5 +1,5 @@
 ==========================================================
- MK SYSTEM MONITOR  v1.1.0  --  Android 10+  (no root)
+ MK SYSTEM MONITOR  v1.1.1  --  Android 10+  (no root)
 ==========================================================
 
 WHAT YOU GET
@@ -8,7 +8,7 @@ WHAT YOU GET
    No-root per-app internet blocker
    English / Bangla, light / dark theme
 
-SIZE     356 KB (APK)  -  about 2 MB installed
+SIZE     359 KB (APK)  -  about 2 MB installed
 PACKAGE  com.mk.systemmonitor
 REQUIRES Android 10 (API 29) -- Android 16 (API 36)
 
