@@ -3,6 +3,15 @@
 All notable changes to MK System Monitor are recorded here.
 Version numbers follow the app's `versionName`.
 
+## v1.1.3 — honest battery readings
+
+On phones whose system power profile carries a placeholder capacity the app showed a
+wrong 1000 mAh and blank charge fields. Placeholder values are now rejected in favour
+of a measured estimate or "Unavailable", the energy counter is used when the charge
+counter is missing, and the discharging state shows an estimated time left.
+
+**Artifact:** `Mk_System_Monitor.apk` · 371 KB · `versionCode 5` · minSdk 29 (Android 10) · targetSdk 36 (Android 16)
+
 ## v1.1.2 — transparent app icon
 
 The launcher icon carried black corners, so the logo inside the app showed a dark

@@ -1,5 +1,5 @@
 ==========================================================
- MK SYSTEM MONITOR  v1.1.2  --  Android 10+  (no root)
+ MK SYSTEM MONITOR  v1.1.3  --  Android 10+  (no root)
 ==========================================================
 
 WHAT YOU GET

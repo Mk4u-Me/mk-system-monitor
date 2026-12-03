@@ -7,11 +7,11 @@
 **Every beat of your phone, on one screen.**
 CPU · GPU · RAM · battery · temperature · storage · network — plus an app manager and a no-root per-app internet blocker.
 
-[![Download APK](https://img.shields.io/badge/⬇️_APK_Download-v1.1.2-f97316?style=for-the-badge)](https://github.com/Mk4u-Me/mk-system-monitor/releases/latest/download/Mk_System_Monitor.apk)
+[![Download APK](https://img.shields.io/badge/⬇️_APK_Download-v1.1.3-f97316?style=for-the-badge)](https://github.com/Mk4u-Me/mk-system-monitor/releases/latest/download/Mk_System_Monitor.apk)
 [![Website](https://img.shields.io/badge/🌐_Website-mk4u--me.github.io-a855f7?style=for-the-badge)](https://mk4u-me.github.io/mk-system-monitor/)
 [![Android](https://img.shields.io/badge/Android-10_–_16-4ade80?style=for-the-badge)](#-requirements)
 
-**Version 1.1.2** · 371 KB · no root · no ads · no internet permission
+**Version 1.1.3** · 371 KB · no root · no ads · no internet permission
 
 </div>
 
