@@ -120,12 +120,12 @@
   /* Centred text menu, tighter service icons */
   header.site .inner{position:relative}
   header.site nav{gap:8px}
-  header.site .navlinks{position:absolute; left:50%; transform:translateX(-50%);
-    display:flex; gap:22px; white-space:nowrap; font-size:14px; font-weight:600}
+  header.site .navlinks{position:absolute; left:50%; top:50%; transform:translate(-50%,-50%) translateY(4px);
+    display:flex; gap:22px; white-space:nowrap; font-size:14px; font-weight:700}
   header.site .navlinks a{color:#3B4A66; text-decoration:none}
   header.site .navlinks a:hover, header.site .navlinks a.on{color:#0B5BFF}
   header.site nav .langswitch{margin-left:6px}
-  @media (max-width:1023px){ header.site .navlinks{position:static; transform:none} }
+  @media (max-width:1023px){ header.site .navlinks{position:static; transform:none; top:auto} }
   .eyebrow{color:#0126A0; background:rgba(11,91,255,.10)}
 </style>
 </head>
