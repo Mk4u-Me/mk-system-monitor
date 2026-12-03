@@ -133,7 +133,7 @@ REQUIRES Android 10 (API 29) -- Android 16 (API 36)
    GitHub   https://github.com/Mk4u-Me/mk-system-monitor
    Website  https://mk4u-me.github.io/mk-system-monitor/
    Telegram https://t.me/mk4u71
-   Email    Mk4ume@proton.me
+   Email    mustakim4ume@gmail.com
 
    Developer: K. Mustakim (Mk4u-Me)
    Source code is not public -- only the installable build is shared.

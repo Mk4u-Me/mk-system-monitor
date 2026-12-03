@@ -121,7 +121,7 @@ Step-by-step guide: **[install guide](https://mk4u-me.github.io/mk-system-monito
 
 - 🐙 GitHub: [github.com/Mk4u-Me](https://github.com/Mk4u-Me)
 - ✈️ Telegram: [t.me/mk4u71](https://t.me/mk4u71)
-- ✉️ Email: [Mk4ume@proton.me](mailto:Mk4ume@proton.me)
+- ✉️ Email: [mustakim4ume@gmail.com](mailto:mustakim4ume@gmail.com)
 - 🌐 Website: [mk4u-me.github.io/mk-system-monitor](https://mk4u-me.github.io/mk-system-monitor/)
 
 <div align="center">
