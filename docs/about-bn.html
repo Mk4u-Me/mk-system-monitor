@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>আমাদের সম্পর্কে — MK System Monitor | কে. মুস্তাকিম (Mk4u-Me)</title>
 <meta name="description" content="MK System Monitor ও এর ডেভেলপার কে. মুস্তাকিম (Mk4u-Me) সম্পর্কে: অ্যাপটি কেন বানানো, কী কী আছে, ডেটা কীভাবে সামলানো হয় এবং যোগাযোগের উপায়।">
-<meta name="theme-color" content="#F1F5F9">
+<meta name="theme-color" content="#0126A0">
 <link rel="icon" href="app-icon.png?v=3">
 <style>
   :root{
     --bg:#F1F5F9; --card:#FFFFFF; --card2:#EEF2F6; --border:#E2E8F0;
-    --text:#0F172A; --muted:#475569; --dim:#526277; --accent:#0E7490; --ok:#15803D;
+    --text:#0F172A; --muted:#475569; --dim:#526277; --accent:#0B5BFF; --ok:#15803D;
     --maxw:1000px;
   }
   *{box-sizing:border-box;margin:0;padding:0}
@@ -39,7 +39,7 @@
   @media (max-width:900px){ header.site nav a.txt{display:none} }
   .hero{padding:52px 0 8px; text-align:center}
   .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:var(--accent);
-    background:rgba(14,116,144,.10);padding:6px 12px;border-radius:999px;letter-spacing:.03em}
+    background:rgba(11,91,255,.10);padding:6px 12px;border-radius:999px;letter-spacing:.03em}
   h1{font-size:clamp(28px,4.6vw,40px); letter-spacing:-.5px; line-height:1.25; margin:16px 0 10px}
   .lead{color:var(--muted); font-size:17px; max-width:62ch; margin:0 auto}
   .en{color:var(--dim); font-size:14.5px; margin-top:6px}
@@ -64,7 +64,7 @@
   .btn{display:inline-flex; align-items:center; gap:9px; padding:12px 18px; border-radius:12px;
     font-weight:700; font-size:14.5px; border:1px solid var(--border); background:var(--card); color:var(--text)}
   .btn:hover{text-decoration:none; box-shadow:0 6px 18px rgba(15,23,42,.10); transform:translateY(-1px)}
-  .btn-primary{background:linear-gradient(135deg,#0E7490,#155E75); color:#fff; border-color:transparent}
+  .btn-primary{background:linear-gradient(135deg,#0126A0,#0B5BFF); color:#fff; border-color:transparent}
   .thanks{text-align:center}
   .thanks h2{font-size:22px; margin-bottom:8px}
   footer.site{padding:30px 0 46px; border-top:1px solid var(--border); color:var(--dim); font-size:13.5px; margin-top:20px}
@@ -82,6 +82,35 @@
 
   @media (max-width:560px){ header.site nav a.iconbtn{display:none}
     header.site nav a.iconbtn.tg{display:flex} }
+
+  /* Brand palette taken from the launcher icon: deep navy -> electric blue, cyan edge */
+  :root{
+    --accent:#0B5BFF; --accent-deep:#0126A0; --brand-navy:#010B4E; --brand-blue:#0126A0;
+    --brand-bright:#0B5BFF; --brand-cyan:#19E3FF;
+  }
+  header.site{
+    background:linear-gradient(115deg,#010B4E 0%,#0126A0 48%,#0B5BFF 100%);
+    border-bottom:1px solid rgba(25,227,255,.28);
+    box-shadow:0 10px 26px rgba(1,11,78,.28);
+    backdrop-filter:none;
+  }
+  header.site .name{color:#fff}
+  header.site nav{color:rgba(255,255,255,.84)}
+  header.site nav a{color:rgba(255,255,255,.84)}
+  header.site nav a:hover, header.site nav a.on{color:#fff}
+  header.site nav a.iconbtn{background:rgba(255,255,255,.10); border-color:rgba(255,255,255,.30); color:#fff}
+  header.site nav a.iconbtn:hover{background:rgba(255,255,255,.20); border-color:var(--brand-cyan); color:#fff}
+  header.site .langswitch{background:rgba(255,255,255,.10); border-color:rgba(255,255,255,.32)}
+  header.site .langswitch b{background:#fff; color:#0126A0}
+  header.site .langswitch a{color:rgba(255,255,255,.9)}
+  header.site .langswitch a:hover{color:#fff}
+  .btn-primary{
+    background:linear-gradient(135deg,#0126A0 0%,#0B5BFF 100%);
+    border-color:transparent; color:#fff;
+    box-shadow:0 10px 24px rgba(11,91,255,.30);
+  }
+  .btn-primary:hover{box-shadow:0 12px 28px rgba(11,91,255,.40)}
+  .eyebrow{color:#0126A0; background:rgba(11,91,255,.10)}
 </style>
 </head>
 <body>
