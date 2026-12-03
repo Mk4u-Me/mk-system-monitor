@@ -3,6 +3,14 @@
 All notable changes to MK System Monitor are recorded here.
 Version numbers follow the app's `versionName`.
 
+## v1.1.2 — transparent app icon
+
+The launcher icon carried black corners, so the logo inside the app showed a dark
+square on the light theme. The corners are now cut out to transparency and every
+density is regenerated from the clean master.
+
+**Artifact:** `Mk_System_Monitor.apk` · 371 KB · `versionCode 4` · minSdk 29 (Android 10) · targetSdk 36 (Android 16)
+
 ## v1.1.1 — light theme by default
 
 A fresh install kept opening in dark mode. The default palette is now light, so the
