@@ -1,0 +1,26 @@
+MK-71 Keyboard — Proprietary Software Licence
+Copyright (c) 2026 MK. All rights reserved.
+
+This repository and everything in it — source code, assets, word lists,
+layouts, encodings, icons, documentation and build scripts — is proprietary
+and confidential.
+
+No permission is granted to any person or organisation, other than the
+copyright holder, to:
+
+  1. copy, reproduce or mirror this code, in whole or in part;
+  2. modify, adapt, translate or create derivative works from it;
+  3. publish, distribute, sublicense, sell or otherwise make it available;
+  4. use it, or any part of it, to build another keyboard, typing tool or
+     any other product, whether commercial or non-commercial;
+  5. use it to train, fine-tune or otherwise develop machine-learning or
+     generative models.
+
+The software is provided "as is", without warranty of any kind, express or
+implied, including but not limited to the warranties of merchantability,
+fitness for a particular purpose and non-infringement. In no event shall the
+copyright holder be liable for any claim, damages or other liability arising
+from the software or its use.
+
+Written permission from the copyright holder is required for any use not
+expressly granted above. All rights not granted here are reserved.
