@@ -56,7 +56,7 @@ Step-by-step guide: **[install guide](https://mk4u-me.github.io/mk-system-monito
 
 ## ✨ Features
 
-- **Live CPU** — total and per-core load, clock speed, core count, architecture, live graphs.
+- **Live CPU** — total and per-core load, clock speed, core count, architecture, live all graphs.
 - **GPU & FPS** — GPU renderer and load, refresh-rate-accurate FPS, GPU temperature.
 - **RAM** — used / free / cached / total, memory type, history graph.
 - **Battery** — charging state, charging speed (W), current, voltage, temperature, health, design and full-charge capacity.
