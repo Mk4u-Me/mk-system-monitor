@@ -177,6 +177,19 @@
   header.site nav .langswitch{margin-left:6px}
   @media (max-width:1023px){ header.site .navlinks{position:static; transform:none; top:auto} }
   .eyebrow{color:#0126A0; background:rgba(11,91,255,.10)}
+  /* phones: keep all three contact icons visible */
+  @media (max-width:560px){
+    header.site .inner{gap:8px}
+    header.site a.brand{min-width:0;gap:8px}
+    header.site a.brand .logo{width:28px;height:28px}
+    header.site a.brand .name{font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    header.site nav{gap:6px}
+    header.site nav a.iconbtn{display:flex;width:30px;height:30px;border-radius:8px}
+    header.site nav a.iconbtn svg{width:15px;height:15px}
+    header.site nav a.iconbtn.tg{display:flex}
+    header.site .langswitch{font-size:11.5px}
+    header.site .langswitch b,header.site .langswitch a{padding:6px 7px}
+  }
 </style>
 </head>
 <body>
