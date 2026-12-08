@@ -129,6 +129,36 @@
     header.site .langswitch{font-size:11.5px}
     header.site .langswitch b,header.site .langswitch a{padding:6px 7px}
   }
+  /* Header styled after the MK-71 Keyboard site */
+  header.site{
+    background:linear-gradient(180deg,#E8F1FF 0%,#F4F9FF 55%,#FFFFFF 100%);
+    border-bottom:1px solid #CFE0F8;
+    box-shadow:0 1px 0 rgba(1,38,160,.04);
+    backdrop-filter:none;
+  }
+  header.site .name{color:#0A1B47; font-weight:800; font-size:16px}
+  header.site .navlinks{gap:26px}
+  header.site .navlinks a{color:#31456F; font-weight:700; display:inline-flex; align-items:center; gap:7px; text-decoration:none}
+  header.site .navlinks a:hover, header.site .navlinks a.on{color:#0B5BFF}
+  header.site .navlinks a .e{font-size:14px; line-height:1; font-weight:400}
+  header.site nav a.iconbtn{width:38px; height:38px; border:0; background:transparent; border-radius:50%}
+  header.site nav a.iconbtn.gh{background:transparent; border:0; color:#181717}
+  header.site nav a.iconbtn.gh:hover{background:rgba(24,23,23,.08); border:0; color:#181717}
+  header.site nav a.iconbtn.tg{background:transparent; border:0; color:#29A9EB}
+  header.site nav a.iconbtn.tg:hover{background:rgba(41,169,235,.12); border:0; color:#1B87BA}
+  header.site nav a.iconbtn.mail{background:transparent; border:0; color:#1A73E8}
+  header.site nav a.iconbtn.mail:hover{background:rgba(26,115,232,.12); border:0; color:#0B5BFF}
+  header.site nav a.langbtn{
+    padding:9px 18px; border-radius:10px; background:#0B5BFF; color:#fff;
+    font-size:14px; font-weight:700; letter-spacing:.01em; white-space:nowrap;
+    box-shadow:0 4px 12px rgba(11,91,255,.28);
+  }
+  header.site nav a.langbtn:hover{background:#0A4FE0; color:#fff; text-decoration:none}
+  @media (max-width:900px){
+    header.site .navlinks{gap:6px 18px; font-size:13.5px}
+    header.site nav a.iconbtn{width:32px; height:32px}
+    header.site nav a.langbtn{padding:7px 12px; font-size:13px}
+  }
 </style>
 </head>
 <body>
@@ -141,11 +171,11 @@
     </a>
     <nav>
 <span class="navlinks">
-      <a class="txt on" href="download-bn.html">ডাউনলোড</a>
-      <a class="txt" href="index-bn.html#features">ফিচার</a>
-      <a class="txt" href="index-bn.html#faq">প্রশ্নোত্তর</a>
-      <a class="txt" href="index-bn.html#policy">নীতি</a>
-      <a class="txt" href="about-bn.html">আমাদের সম্পর্কে</a>
+      <a class="txt on" href="download-bn.html"><span class="e" aria-hidden="true">⬇️</span> ডাউনলোড</a>
+      <a class="txt" href="index-bn.html#features"><span class="e" aria-hidden="true">💡</span> ফিচার</a>
+      <a class="txt" href="index-bn.html#faq"><span class="e" aria-hidden="true">❓</span> প্রশ্নোত্তর</a>
+      <a class="txt" href="index-bn.html#policy"><span class="e" aria-hidden="true">📄</span> নীতি</a>
+      <a class="txt" href="about-bn.html"><span class="e" aria-hidden="true">👤</span> আমাদের সম্পর্কে</a>
       </span>
       <a class="iconbtn gh" href="https://github.com/Mk4u-Me/mk-system-monitor" title="GitHub" aria-label="GitHub">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.15-1.11-1.46-1.11-1.46-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>
@@ -156,7 +186,7 @@
       <a class="iconbtn mail" href="mailto:mustakim4ume@gmail.com" title="ইমেইল" aria-label="Email">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.6 6.6 8.4 6.2 8.4-6.2"/></svg>
       </a>
-      <span class="langswitch" title="Language / ভাষা"><a href="download.html" title="English">EN</a><b>বাং</b></span>
+      <a class="langbtn" href="download.html" title="English" hreflang="en">English</a>
     </nav>
   </div>
 </header>
