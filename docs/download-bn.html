@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="bn" translate="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MK System Monitor ইনস্টল — ধাপে ধাপে APK গাইড</title>
+<meta name="description" content="Android 10 থেকে 16-এ MK System Monitor ডাউনলোড ও ইনস্টল করার নিয়ম: অজানা সোর্স অনুমতি, usage access দেওয়া, ইন্টারনেট ব্লকার চালু করা এবং সাধারণ ইনস্টল সমস্যার সমাধান।">
+<meta name="theme-color" content="#F6FAFF">
+<link rel="icon" href="app-icon.png?v=3">
+<style>
+  :root{
+    --bg:#F1F5F9; --card:#FFFFFF; --card2:#EEF2F6; --border:#E2E8F0;
+    --text:#0F172A; --muted:#475569; --dim:#526277; --accent:#0B5BFF; --ok:#15803D; --warn:#C2410C;
+    --maxw:840px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg); color:var(--text); line-height:1.8;
+    font-family:'Nirmala UI','Noto Sans Bengali','Hind Siliguri',-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif; -webkit-font-smoothing:antialiased}
+  a{color:var(--accent); text-decoration:none}
+  a:hover{text-decoration:underline}
+  img{max-width:100%;display:block}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 20px}
+  header.site{background:var(--card); border-bottom:1px solid var(--border)}
+  header.site .inner{display:flex; align-items:center; gap:12px; height:64px}
+  header.site img{width:32px;height:32px;border-radius:9px}
+  header.site a.brand{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none}
+  header.site a.brand:hover{text-decoration:none}
+  header.site .name{font-weight:800; font-size:15.5px}
+  header.site nav{margin-left:auto; display:flex; align-items:center; gap:18px; font-size:14px; font-weight:600}
+  header.site nav a{color:var(--muted)}
+  header.site nav a:hover{color:var(--accent); text-decoration:none}
+  header.site nav a.on{color:var(--accent)}
+  header.site nav a.iconbtn{width:34px;height:34px;border-radius:9px;border:1px solid var(--border);
+    background:var(--card);display:flex;align-items:center;justify-content:center;color:var(--muted)}
+  header.site nav a.iconbtn:hover{color:var(--accent);border-color:#CBD5E1}
+  header.site nav a.langbtn{padding:7px 13px;border-radius:9px;background:var(--accent);color:#fff;font-size:13px;font-weight:700}
+  header.site nav a.langbtn:hover{opacity:.92;text-decoration:none}
+  @media (max-width:900px){ header.site nav a.txt{display:none} }
+  @media (max-width:560px){ header.site nav a.iconbtn{display:none} }
+  h1{font-size:clamp(24px,4.2vw,34px); letter-spacing:-.5px; line-height:1.3; margin:38px 0 10px}
+  .lead{color:var(--muted); font-size:16.5px; margin-bottom:26px}
+  h2{font-size:19.5px; margin:34px 0 12px; letter-spacing:-.2px}
+  h3{font-size:15.5px; margin:18px 0 6px}
+  p{font-size:15px; color:var(--muted); margin-bottom:12px}
+  ol,ul{margin:0 0 14px 20px}
+  li{font-size:15px; color:var(--muted); margin-bottom:8px}
+  strong{color:var(--text)}
+  code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace; font-size:13px;
+    background:var(--card2); padding:2px 6px; border-radius:6px; word-break:break-all; color:var(--text)}
+  .btn{display:inline-flex; align-items:center; gap:9px; padding:13px 20px; border-radius:12px;
+    font-weight:700; font-size:15px; background:linear-gradient(135deg,#0126A0,#0B5BFF); color:#fff;
+    box-shadow:0 8px 22px rgba(11,91,255,.28)}
+  .btn:hover{text-decoration:none; opacity:.94}
+  .card{background:var(--card); border:1px solid var(--border); border-radius:16px; padding:20px;
+    box-shadow:0 2px 10px rgba(15,23,42,.04); margin-bottom:14px}
+  .note{border-left:4px solid var(--accent); background:rgba(11,91,255,.07)}
+  .warn{border-left:4px solid var(--warn); background:rgba(194,65,12,.07)}
+  .ok{border-left:4px solid var(--ok); background:rgba(21,128,61,.07)}
+  .step{display:flex; gap:14px; margin-bottom:16px}
+  .step .n{width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font-weight:800;
+    font-size:13px;display:flex;align-items:center;justify-content:center;flex:0 0 auto;margin-top:4px}
+  .step h3{margin-top:0}
+  footer.site{padding:30px 0 44px; color:var(--dim); font-size:13.5px; border-top:1px solid var(--border); margin-top:36px}
+  footer.site a{color:var(--muted)}
+
+  header.site .langswitch{display:flex;align-items:center;border:1px solid var(--border);border-radius:9px;
+    overflow:hidden;background:var(--card);font-size:12.5px;font-weight:700;letter-spacing:.02em}
+  header.site .langswitch b{background:var(--accent);color:#fff;padding:7px 9px}
+  header.site .langswitch a{color:var(--muted);padding:7px 9px;text-decoration:none}
+  header.site .langswitch a:hover{color:var(--accent);text-decoration:none}
+
+  @media (max-width:560px){ header.site nav a.iconbtn{display:none}
+    header.site nav a.iconbtn.tg{display:flex} }
+
+  /* Brand palette taken from the launcher icon: deep navy -> electric blue, cyan edge */
+  :root{
+    --accent:#0B5BFF; --accent-deep:#0126A0; --brand-navy:#010B4E; --brand-blue:#0126A0;
+    --brand-bright:#0B5BFF; --brand-cyan:#19E3FF;
+  }
+  header.site{
+    background:rgba(255,255,255,.94);
+    backdrop-filter:saturate(160%) blur(8px);
+    border-bottom:1px solid #DFE9F7;
+    box-shadow:0 1px 0 rgba(1,38,160,.05);
+  }
+  header.site .name{color:#0126A0}
+  header.site nav{color:#3B4A66}
+  header.site nav a{color:#3B4A66}
+  header.site nav a:hover, header.site nav a.on{color:#0B5BFF}
+  header.site nav a.iconbtn{background:#EFF5FF; border-color:#DBE8FA; color:#0B5BFF}
+  header.site nav a.iconbtn:hover{background:#E1ECFF; border-color:#B7D2FF; color:#0126A0}
+  header.site .langswitch{background:#fff; border-color:#DBE8FA}
+  header.site .langswitch b{background:#0B5BFF; color:#fff}
+  header.site .langswitch a{color:#41527A}
+  header.site .langswitch a:hover{color:#0B5BFF}
+  .btn-primary{
+    background:linear-gradient(135deg,#2E63E8 0%,#4E86F8 100%);
+    border-color:transparent; color:#fff;
+    box-shadow:0 8px 20px rgba(46,99,232,.24);
+  }
+  .btn-primary:hover{box-shadow:0 10px 24px rgba(46,99,232,.32)}
+  /* Service icons keep their own brand colours */
+  header.site nav a.iconbtn.gh{background:#F6F7F9; border-color:#E4E7EB; color:#181717}
+  header.site nav a.iconbtn.gh:hover{background:#ECEEF1; border-color:#181717; color:#181717}
+  header.site nav a.iconbtn.tg{background:#EAF6FD; border-color:#CDE9F8; color:#229ED9}
+  header.site nav a.iconbtn.tg:hover{background:#DAEFFB; border-color:#229ED9; color:#1B87BA}
+  header.site nav a.iconbtn.mail{background:#FDECE9; border-color:#F7D4CD; color:#EA4335}
+  header.site nav a.iconbtn.mail:hover{background:#FBDED8; border-color:#EA4335; color:#C5352A}
+  /* Centred text menu, tighter service icons */
+  header.site .inner{position:relative}
+  header.site nav{gap:8px}
+  header.site .navlinks{position:absolute; left:50%; top:50%; transform:translate(-50%,-50%) translateY(4px);
+    display:flex; gap:22px; white-space:nowrap; font-size:14px; font-weight:700}
+  header.site .navlinks a{color:#3B4A66; text-decoration:none}
+  header.site .navlinks a:hover, header.site .navlinks a.on{color:#0B5BFF}
+  header.site nav .langswitch{margin-left:6px}
+  @media (max-width:1023px){ header.site .navlinks{position:static; transform:none; top:auto} }
+  .eyebrow{color:#0126A0; background:rgba(11,91,255,.10)}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap inner">
+    <a class="brand" href="index-bn.html" title="হোম">
+      <img src="app-icon.png?v=3" alt="MK System Monitor আইকন">
+      <span class="name">MK System Monitor</span>
+    </a>
+    <nav>
+<span class="navlinks">
+      <a class="txt on" href="download-bn.html">ডাউনলোড</a>
+      <a class="txt" href="index-bn.html#features">ফিচার</a>
+      <a class="txt" href="index-bn.html#faq">প্রশ্নোত্তর</a>
+      <a class="txt" href="index-bn.html#policy">নীতি</a>
+      <a class="txt" href="about-bn.html">আমাদের সম্পর্কে</a>
+      </span>
+      <a class="iconbtn gh" href="https://github.com/Mk4u-Me/mk-system-monitor" title="GitHub" aria-label="GitHub">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.15-1.11-1.46-1.11-1.46-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>
+      </a>
+      <a class="iconbtn tg" href="https://t.me/mk4u71" target="_blank" rel="noopener" title="টেলিগ্রাম" aria-label="Telegram">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M21.9 4.3 18.7 19c-.2 1-.9 1.3-1.7.8l-4.6-3.4-2.2 2.1c-.3.3-.5.5-1 .5l.3-4.6 8.4-7.6c.4-.3-.1-.5-.6-.2L7.1 13.3 3 12c-1-.3-1-1 .2-1.4L20.3 3.4c.8-.3 1.6.2 1.6.9z"/></svg>
+      </a>
+      <a class="iconbtn mail" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=mustakim4ume@gmail.com" target="_blank" rel="noopener" title="ইমেইল" aria-label="Email">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.6 6.6 8.4 6.2 8.4-6.2"/></svg>
+      </a>
+      <span class="langswitch" title="Language / ভাষা"><a href="download.html" title="English">EN</a><b>বাং</b></span>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1>ইনস্টল গাইড</h1>
+  <p class="lead">MK System Monitor Google Play-তে নেই, GitHub রিলিজ থেকে সাইন করা APK হিসেবে দেওয়া হয়। এই পেজে ইনস্টল করা, সঠিক অনুমতি দেওয়া আর সাধারণ সমস্যা সমাধানের ধাপগুলো আছে।</p>
+
+  <div class="card note">
+    <strong>ডাউনলোড:</strong> <a href="https://github.com/Mk4u-Me/mk-system-monitor/releases/latest/download/Mk_System_Monitor.apk">Mk_System_Monitor.apk</a> (৩৭১ KB, ভার্সন 1.1.3, build 5)<br>
+    সর্বনিম্ন Android 10 (API 29) দরকার। ফ্রি, বিজ্ঞাপন নেই, অ্যাকাউন্ট নেই, ইন্টারনেট অনুমতি নেই।
+  </div>
+
+  <h2>ধাপ ১ — APK ডাউনলোড করুন</h2>
+  <p>ডাউনলোড লিংকটা ফোনেই খুলুন। Chrome সতর্ক করবে যে এই ধরনের ফাইল ডিভাইসের ক্ষতি করতে পারে — Play Store-এর বাইরে ডাউনলোড করা যেকোনো APK-র জন্যই এটা সাধারণ ওয়ার্নিং। <strong>Download anyway</strong> চাপুন।</p>
+
+  <h2>ধাপ ২ — এই সোর্স থেকে ইনস্টল অনুমতি দিন</h2>
+  <p>APK খুললে Android ওই একটি সোর্সের (Chrome, Files বা আপনার ফাইল ম্যানেজার) জন্য অজানা অ্যাপ ইনস্টলের অনুমতি চাইবে:</p>
+  <ol>
+    <li>প্রম্পটে <strong>Settings</strong> চাপুন।</li>
+    <li><strong>Allow from this source</strong> চালু করুন।</li>
+    <li>ব্যাক চেপে <strong>Install</strong> চাপুন।</li>
+  </ol>
+  <p>Play Protect স্ক্যান ডায়ালগ দেখালে <strong>Install anyway</strong> বেছে নিন। বিল্ডটা সাইন করা, কিন্তু Play-এর ডেটাবেজে নেই।</p>
+
+  <h2>ধাপ ৩ — প্রথমবার খোলা ও অনুমতি</h2>
+  <p>MK System Monitor হোম ট্যাবে খুলে একটি অনুমতির কার্ড দেখায়। যেখানে উল্লেখ নেই, সেখানে প্রতিটি অনুমতিই ঐচ্ছিক:</p>
+  <div class="step"><div class="n">১</div><div>
+    <h3>Usage access <span style="color:var(--warn);font-size:13px">প্রস্তাবিত</span></h3>
+    <p>চলমান অ্যাপ, আজকের প্রতি-অ্যাপ ডেটা ব্যবহার ও সঠিক স্টোরেজ সাইজের জন্য দরকার। Settings → Apps → Special access → Usage access → MK System Monitor → Allow।</p>
+  </div></div>
+  <div class="step"><div class="n">২</div><div>
+    <h3>Notifications <span style="color:var(--dim);font-size:13px">ঐচ্ছিক</span></h3>
+    <p>শুধু ইন্টারনেট ব্লকার চলার সময় স্ট্যাটাস নোটিফিকেশনের জন্য ব্যবহৃত হয়।</p>
+  </div></div>
+  <div class="step"><div class="n">৩</div><div>
+    <h3>VPN অনুমতি <span style="color:var(--dim);font-size:13px">শুধু ব্লকারের জন্য</span></h3>
+    <p>প্রথমবার কোনো অ্যাপ ব্লক করার সময় চাওয়া হয়। এটি ডিভাইসের ভেতরেই একটি লোকাল টানেল বানায়; কোনো ট্রাফিক ফোন ছেড়ে যায় না।</p>
+  </div></div>
+
+  <h2>ধাপ ৪ — থিম ও ভাষা বেছে নিন</h2>
+  <p>Settings → Appearance। থিম: <strong>Light</strong> (সাদা), <strong>Dark</strong>, বা <strong>System</strong>। ভাষা: <strong>English</strong> বা <strong>বাংলা</strong>। মনিটরিং রিফ্রেশ ডিফল্ট ১.২ সেকেন্ড, ওখানেই বদলানো যায়।</p>
+
+  <h2>সাধারণ সমস্যা</h2>
+
+  <h3>“App not installed” বা “package appears to be invalid”</h3>
+  <p>ভিন্ন কী দিয়ে সাইন করা MK System Monitor-এর পুরোনো বিল্ড আগেই ইনস্টল আছে। আগে সেটি আনইনস্টল করুন (আইকন চেপে ধরে → App info → Uninstall), তারপর এই APK ইনস্টল করুন।</p>
+
+  <h3>APK-তে ট্যাপ করলে কিছু হয় না</h3>
+  <p>কিছু ফাইল ম্যানেজার APK চালানো ব্লক করে। ডাউনলোড নোটিফিকেশন থেকে খুলুন, অথবা <strong>Files → Downloads</strong> থেকে সিস্টেম ইনস্টলার দিয়ে ফাইলটা খুলুন।</p>
+
+  <h3>স্টোরেজ ও অ্যাপের সাইজ “--” দেখায়</h3>
+  <p>usage access দিন। এটি না দিলে Android প্রতি-অ্যাপ স্টোরেজ ও দৈনিক ডেটার হিসাব লুকিয়ে রাখে।</p>
+
+  <h3>ইন্টারনেট ব্লকার ব্লক করছে না</h3>
+  <p>VPN প্রম্পট এলে অনুমতি দিন, আর দেখুন অন্য কোনো VPN অ্যাপ ইতিমধ্যে চালু নেই কি না — Android একসাথে একটিই VPN অনুমতি দেয়। Tools → Network-এ ব্লকারের স্ট্যাটাস বার দেখায় এটা চলছে, বিরতিতে আছে, না বন্ধ।</p>
+
+  <h3>GPU পার্সেন্টেজ “Unavailable” বা “OS Restricted” দেখায়</h3>
+  <p>এটা ডিভাইসের সীমা, বাগ নয়: Android অনেক ফোনে সরাসরি GPU লোড ও GPU তাপমাত্রা সীমিত রাখে। অ্যাপ এর বদলে আসল ডিসপ্লে FPS আর GPU রেন্ডারার দেখায়।</p>
+
+  <h3>মানগুলো পুরোনো মনে হচ্ছে</h3>
+  <p>অ্যাপ ব্যাকগ্রাউন্ডে থাকলে মনিটরিং থেমে যায়, যা ব্যাটারি বাঁচানোর জন্য ইচ্ছাকৃত। আবার সামনে আনলে চলা শুরু হয়।</p>
+
+  <h2>ডাউনলোড যাচাই করুন</h2>
+  <p>প্রকাশিত 1.1.3 APK-র SHA-256:</p>
+  <div class="card"><code>2944cd099bc3c8b207f40471c4bf54fb12555a78601a4739fe7ae1dd8dd6f718</code></div>
+
+  <h2>আনইনস্টল</h2>
+  <p>অ্যাপ আইকন চেপে ধরে → <strong>App info</strong> → <strong>Uninstall</strong>। ইন্টারনেট ব্লকার চালু থাকলে অ্যাপের সাথে বন্ধ হয়ে যায়; কোনো VPN প্রোফাইল পড়ে থাকে না।</p>
+
+  <div class="card ok" style="margin-top:22px">
+    <strong>প্রাইভেসি:</strong> অ্যাপে ইন্টারনেট অনুমতি নেই। হার্ডওয়্যার, স্টোরেজ, নেটওয়ার্ক ও অ্যাপের তথ্য শুধু আপনার ডিভাইসেই প্রসেস হয়।
+  </div>
+
+  <p style="margin-top:22px"><a class="btn" href="https://github.com/Mk4u-Me/mk-system-monitor/releases/latest/download/Mk_System_Monitor.apk">⬇ APK ডাউনলোড করুন</a></p>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <strong style="color:var(--text)">MK System Monitor</strong> · ডেভেলপার: খন্দকার মুস্তাকিম ·
+    <a href="index-bn.html">হোম</a> ·
+    <a href="download.html">English</a> ·
+    <a href="https://github.com/Mk4u-Me/mk-system-monitor">GitHub</a> ·
+    <a href="https://t.me/mk4u71">টেলিগ্রাম</a>
+  </div>
+</footer>
+
+</body>
+</html>
